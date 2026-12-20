@@ -1,7 +1,7 @@
 ---
 // A slowly turning "pixel" globe: land drawn as a dot grid (from pixels to buildings),
 // each place marked with its country's flag. Drag to turn, select a flag for details.
-// Land dots are precomputed by scripts/land-dots.mjs; flags are Twemoji (CC BY 4.0) in public/flags/.
+// Land dots: scripts/land-dots.mjs, coloured from NASA Blue Marble by scripts/land-colors.py; flags are Twemoji (CC BY 4.0) in public/flags/.
 import places from "../data/places.json";
 import dots from "../data/land-dots.json";
 import { getLog, withBase } from "../lib";
@@ -42,7 +42,7 @@ const data = places.map((p) => {
       <span><i class="coauthor"></i>co-authors presented</span>
       <span><img src={withBase("/flags/home.svg")} alt="" width="14" height="14" />Munich, home</span>
     </p>
-    <p class="credit">Flags: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC BY 4.0.</p>
+    <p class="credit">Earth: NASA Blue Marble. Flags: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC BY 4.0.</p>
   </figcaption>
 </figure>
 
@@ -62,9 +62,11 @@ const data = places.map((p) => {
 
   for (const fig of document.querySelectorAll<HTMLElement>("figure.globe")) {
     const places: P[] = JSON.parse(fig.dataset.places || "[]");
-    const raw: number[] = JSON.parse(fig.dataset.dots || "[]");
-    const DOTS: [number, number][] = [];
-    for (let i = 0; i < raw.length; i += 2) DOTS.push([raw[i], raw[i + 1]]);
+    const raw: { pal: string[]; d: number[] } = JSON.parse(fig.dataset.dots || '{"pal":[],"d":[]}');
+    const PAL = raw.pal;
+    // group dots by colour so each colour is one fill per frame
+    const DOTS: [number, number][][] = PAL.map(() => []);
+    for (let i = 0; i < raw.d.length; i += 3) DOTS[raw.d[i + 2]].push([raw.d[i], raw.d[i + 1]]);
 
     const svg = fig.querySelector("svg")!;
     const gPts = svg.querySelector<SVGGElement>(".pts")!;
@@ -110,19 +112,27 @@ const data = places.map((p) => {
       ctx.beginPath(); ctx.arc(c, c, r, 0, 6.2832); ctx.clip();
       const R = scale * 2;
       const sea = ctx.createRadialGradient(c - r * 0.3, c - r * 0.35, r * 0.05, c, c, r);
-      sea.addColorStop(0, "#ffffff"); sea.addColorStop(0.7, "#eef4f6"); sea.addColorStop(1, "#d9e7ec");
+      sea.addColorStop(0, "#d6e6ee"); sea.addColorStop(0.65, "#bcd3de"); sea.addColorStop(1, "#9fbccb");
       ctx.fillStyle = sea; ctx.fillRect(0, 0, 1200, 1200);
-      // land as a grid of dots, fading and shrinking towards the rim
+      // land as a grid of dots, each coloured from Blue Marble imagery; shrinking towards the rim
       const centre: [number, number] = [-rot[0], -rot[1]];
-      const size = 2.5 * Math.sqrt(R / (R0 * 2));
-      for (const d of DOTS) {
-        const g = geoDistance(d, centre);
-        if (g > Math.PI / 2) continue;
-        const xy = proj(d); if (!xy) continue;
-        const k = Math.cos(g);
-        ctx.fillStyle = `rgba(23,58,77,${(0.18 + 0.5 * k).toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(xy[0] * 2, xy[1] * 2, size * (0.55 + 0.45 * k), 0, 6.2832); ctx.fill();
+      const size = 3.1 * Math.pow(R / (R0 * 2), 0.85);
+      for (let ci = 0; ci < PAL.length; ci++) {
+        ctx.fillStyle = PAL[ci];
+        ctx.beginPath();
+        for (const d of DOTS[ci]) {
+          const g = geoDistance(d, centre);
+          if (g > Math.PI / 2) continue;
+          const xy = proj(d); if (!xy) continue;
+          const rr = size * (0.5 + 0.5 * Math.cos(g));
+          ctx.moveTo(xy[0] * 2 + rr, xy[1] * 2); ctx.arc(xy[0] * 2, xy[1] * 2, rr, 0, 6.2832);
+        }
+        ctx.fill();
       }
+      // sunlit shading over the whole disc, so it reads as a sphere
+      const shade = ctx.createRadialGradient(c - r * 0.35, c - r * 0.4, r * 0.1, c, c, r * 1.02);
+      shade.addColorStop(0, "rgba(255,255,255,.18)"); shade.addColorStop(0.6, "rgba(255,255,255,0)"); shade.addColorStop(1, "rgba(20,45,60,.22)");
+      ctx.fillStyle = shade; ctx.fillRect(0, 0, 1200, 1200);
       ctx.restore();
       ctx.strokeStyle = "rgba(150,186,198,.8)"; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(c, c, r, 0, 6.2832); ctx.stroke();
