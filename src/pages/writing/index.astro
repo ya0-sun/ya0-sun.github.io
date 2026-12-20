@@ -1,0 +1,38 @@
+---
+import Base from "../../layouts/Base.astro";
+import Symbol from "../../components/Symbol.astro";
+import { Image } from "astro:assets";
+import { getWriting, withBase, monthYear } from "../../lib";
+const items = await getWriting();
+const kindName = { explainer: "Paper explained", essay: "Essay", notes: "Notes" };
+---
+<Base title="Writing" description="Papers explained in plain language, essays and notes.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Writing</h1>
+      <p class="lede">Papers explained without the jargon, and longer thoughts on where the field is going.</p>
+    </header>
+    {items.length === 0 ? <p>The first pieces are on their way.</p> : (
+      <ul class="ruled">
+        {items.map((w) => (
+          <li class="row wrow">
+            <span class="when">{monthYear(w.data.date)}</span>
+            <div class="wbody">
+              {w.data.cover && <a class="thumb" href={withBase(`/writing/${w.id}/`)} tabindex="-1" aria-hidden="true"><Image src={w.data.cover} alt="" widths={[360, 720]} sizes="18rem" /></a>}
+              <p class="meta kind">{w.data.line && <Symbol line={w.data.line} size={14} />} {kindName[w.data.kind]}</p>
+              <h3><a href={withBase(`/writing/${w.id}/`)}>{w.data.title}</a>{w.data.draft && <span class="tag-draft">Draft</span>}</h3>
+              <p class="dek">{w.data.dek}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Base>
+<style>
+  .kind { margin: 0 0 .25rem !important; display: flex; gap: .45rem; align-items: center; }
+  .dek { font-style: italic; }
+  .wbody { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .thumb { display: block; margin-bottom: .8rem; max-width: 22rem; border: 1px solid var(--rule); overflow: hidden; }
+  .thumb :global(img) { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+</style>

@@ -1,0 +1,50 @@
+---
+import Base from "../../layouts/Base.astro";
+import Symbol from "../../components/Symbol.astro";
+import { lines, type LineKey } from "../../site.config";
+import { getProjects, withBase } from "../../lib";
+import { Image } from "astro:assets";
+const projects = await getProjects();
+const keys = Object.keys(lines) as LineKey[];
+---
+<Base title="Research" description="Three lines of research: cities in 3D from Earth observation, buildings seen from the street, and disaster risk with responsible AI.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Research</h1>
+      <p class="lede">From the shape of a building to the decisions made about it after a disaster. Ten years of projects, newest first within each line.</p>
+    </header>
+    {keys.map((k) => (
+      <section class="line-block" id={k} style={`--c:${lines[k].color}`}>
+        <h2 class="section-title"><Symbol line={k} size={26} /> {lines[k].name}</h2>
+        <p class="line-sum">{lines[k].summary}</p>
+        <ul class="cards">
+          {projects.filter((p) => p.data.line === k).map((p) => (
+            <li>
+              <a href={withBase(`/research/${p.id}/`)}>
+                {p.data.cover && <span class="tile photo"><Image src={p.data.cover} alt={p.data.coverAlt ?? ""} widths={[400, 800]} sizes="(min-width: 900px) 24rem, 100vw" /></span>}
+                {!p.data.cover && <span class="rule" />}
+                <span class="yrs note">{p.data.years}</span>
+                <span class="t">{p.data.title}{p.data.draft && <span class="tag-draft">Draft</span>}</span>
+                <span class="s">{p.data.summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .section-title { display: flex; align-items: center; gap: .7rem; }
+  .line-sum { max-width: 40rem; color: var(--slate); margin-bottom: 2rem; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .cards a { display: grid; gap: .35rem; color: var(--ink); text-decoration: none; }
+  .tile { display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--rule); border-top: 4px solid var(--c); margin-bottom: .5rem; }
+  .cards a:hover .tile :global(img) { transform: scale(1.03); }
+  .rule { display: block; border-top: 4px solid var(--c); margin-bottom: .4rem; }
+  .tile.photo :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+  .cards a:hover .t { color: var(--water); text-decoration: underline; text-decoration-thickness: 1px; }
+  .yrs { font-size: .95rem; }
+  .t { font-size: 1.2rem; line-height: 1.25; }
+  .s { color: var(--slate); font-size: 1rem; line-height: 1.5; }
+</style>

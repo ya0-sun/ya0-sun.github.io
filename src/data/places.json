@@ -1,0 +1,133 @@
+[
+ {
+  "name": "Munich",
+  "lat": 48.14,
+  "lon": 11.58,
+  "kind": "home",
+  "years": "Since 2013",
+  "what": "TUM, then DLR in Oberpfaffenhofen"
+ },
+ {
+  "name": "Prague",
+  "lat": 50.08,
+  "lon": 14.43,
+  "kind": "talk",
+  "years": "2016",
+  "what": "ISPRS Congress"
+ },
+ {
+  "name": "Dubai",
+  "lat": 25.2,
+  "lon": 55.27,
+  "kind": "talk",
+  "years": "2017",
+  "what": "JURSE",
+  "label": true
+ },
+ {
+  "name": "Yokohama",
+  "lat": 35.44,
+  "lon": 139.64,
+  "kind": "talk",
+  "years": "2019",
+  "what": "IGARSS",
+  "label": true
+ },
+ {
+  "name": "Kuala Lumpur",
+  "lat": 3.14,
+  "lon": 101.69,
+  "kind": "talk",
+  "years": "2022",
+  "what": "IGARSS",
+  "label": true
+ },
+ {
+  "name": "Cape Town",
+  "lat": -33.92,
+  "lon": 18.42,
+  "kind": "talk",
+  "years": "2023",
+  "what": "International Cartographic Conference",
+  "label": true
+ },
+ {
+  "name": "Cairo",
+  "lat": 30.04,
+  "lon": 31.24,
+  "kind": "talk",
+  "years": "2023",
+  "what": "ISPRS Geospatial Week",
+  "label": true
+ },
+ {
+  "name": "Chongqing",
+  "lat": 29.56,
+  "lon": 106.55,
+  "kind": "talk",
+  "years": "2023",
+  "what": "Invited talk, Chongqing University",
+  "label": true,
+  "anchor": "end"
+ },
+ {
+  "name": "Hamburg",
+  "lat": 53.55,
+  "lon": 9.99,
+  "kind": "talk",
+  "years": "2023",
+  "what": "SIGSPATIAL Cup (GISCUP), travel grant"
+ },
+ {
+  "name": "Potsdam",
+  "lat": 52.39,
+  "lon": 13.06,
+  "kind": "visit",
+  "years": "2024",
+  "what": "Research stay, GFZ"
+ },
+ {
+  "name": "Vienna",
+  "lat": 48.21,
+  "lon": 16.37,
+  "kind": "talk",
+  "years": "2024–2026",
+  "what": "EuroCarto 2024, EGU 2025 and 2026"
+ },
+ {
+  "name": "Brisbane",
+  "lat": -27.47,
+  "lon": 153.03,
+  "kind": "organized",
+  "years": "2025",
+  "what": "Session, IGARSS 2025",
+  "label": true
+ },
+ {
+  "name": "Nairobi",
+  "lat": -1.29,
+  "lon": 36.82,
+  "kind": "organized",
+  "years": "2025",
+  "what": "Workshop, ISPRS–ISDE",
+  "label": true
+ },
+ {
+  "name": "Goiânia",
+  "lat": -16.68,
+  "lon": -49.25,
+  "kind": "talk",
+  "years": "2026",
+  "what": "Brazilian–German Frontiers of Science and Technology Symposium, Humboldt Foundation",
+  "label": true
+ },
+ {
+  "name": "Washington, D.C.",
+  "lat": 38.9,
+  "lon": -77.04,
+  "kind": "talk",
+  "years": "2026",
+  "what": "Talk, tutorial and two sessions, IGARSS 2026",
+  "label": true
+ }
+]

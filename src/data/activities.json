@@ -1,0 +1,234 @@
+{
+ "roles": [
+  {
+   "role": "Co-Lead, Responsible AI Working Group",
+   "org": "IEEE GRSS Image Analysis and Data Fusion Technical Committee",
+   "since": "2025"
+  },
+  {
+   "role": "Lead, Roadmap Working Group",
+   "org": "Global Initiative on Resilience to Natural Hazards through AI Solutions",
+   "since": "2025"
+  },
+  {
+   "role": "Young Editorial Board Member",
+   "org": "Journal of Urban Informatics",
+   "since": "2025"
+  },
+  {
+   "role": "Advisor, ICWG III/IVa Disaster Management",
+   "org": "ISPRS",
+   "since": "2024",
+   "until": "2026"
+  },
+  {
+   "role": "Chapter Officer",
+   "org": "YouthMappers at TU Munich",
+   "since": "2023"
+  }
+ ],
+ "organized": [
+  {
+   "year": 2027,
+   "type": "Session",
+   "title": "Earth Observation and Trustworthy GeoAI for Hazard Prediction, Risk Assessment and Disaster Monitoring",
+   "event": "EGU General Assembly 2027",
+   "place": "Vienna"
+  },
+  {
+   "year": 2026,
+   "type": "Selected participant",
+   "title": "16th Brazilian–German Frontiers of Science and Technology Symposium (BRAGFOST): AI for Good",
+   "event": "Humboldt Foundation and CAPES",
+   "place": "Goiânia"
+  },
+  {
+   "year": 2026,
+   "type": "Tutorial",
+   "title": "Responsible and Trustworthy AI for Earth Observation",
+   "event": "IGARSS 2026",
+   "place": "Washington, D.C."
+  },
+  {
+   "year": 2026,
+   "type": "Session",
+   "title": "Responsible AI for Earth Observation",
+   "event": "IGARSS 2026",
+   "place": "Washington, D.C."
+  },
+  {
+   "year": 2026,
+   "type": "Session",
+   "title": "Remote Sensing Standards for a Dynamic Earth",
+   "event": "IGARSS 2026",
+   "place": "Washington, D.C."
+  },
+  {
+   "year": 2026,
+   "type": "Session",
+   "title": "Remote Sensing and Explainable AI for Hazard Assessment and Real-Time, Large-Scale Disaster Monitoring",
+   "event": "EGU26",
+   "place": "Vienna"
+  },
+  {
+   "year": 2025,
+   "type": "Workshop",
+   "title": "Next-Gen Disaster Management: Multi-Modal Geospatial Data and AI for Resilient Communities",
+   "event": "ISPRS–ISDE 2025",
+   "place": "Nairobi"
+  },
+  {
+   "year": 2025,
+   "type": "Session",
+   "title": "Leveraging GeoAI and Digital Twins for Climate Resilience",
+   "event": "iCARE 2025",
+   "place": "Munich"
+  },
+  {
+   "year": 2025,
+   "type": "Session",
+   "title": "Datasets and Benchmarking for Rapid Disaster Response",
+   "event": "IGARSS 2025",
+   "place": "Brisbane"
+  },
+  {
+   "year": 2024,
+   "type": "Committee",
+   "title": "Scientific Committee",
+   "event": "Gi4DM 2024",
+   "place": "Belém"
+  },
+  {
+   "year": 2024,
+   "type": "Event",
+   "title": "First Mapathon of YouthMappers at TU Munich",
+   "event": "TU Munich",
+   "place": "Munich"
+  },
+  {
+   "year": 2015,
+   "type": "Assistant",
+   "title": "PIA15 + HRIGI15, joint ISPRS conference",
+   "event": "ISPRS",
+   "place": "Munich"
+  }
+ ],
+ "talks": [
+  {
+   "date": "2026-08",
+   "kind": "Conference",
+   "title": "Standards for AI-Enabled Earth Observation in Disaster Management: A Cycle-Based Landscape Analysis",
+   "where": "IGARSS 2026, Washington, D.C.",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2026-08",
+   "kind": "Tutorial",
+   "title": "Responsible and Trustworthy AI for Earth Observation",
+   "where": "IGARSS 2026, Washington, D.C.",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2026-05",
+   "kind": "Conference",
+   "title": "Vision-Language Models for Structural Exposure Modeling from Street-Level Imagery",
+   "where": "EGU26, Vienna",
+   "slides": "/slides/EGU26-Poster-Sun.pdf",
+   "slidesLabel": "Poster (PDF)"
+  },
+  {
+   "date": "2025-04",
+   "kind": "Invited panel",
+   "title": "Responsible AI for Natural Hazards Assessment and Management",
+   "where": "First Great Debate, Natural Hazards Division, EGU 2025, Vienna",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2024-09",
+   "kind": "Conference",
+   "title": "Learning Building Floor Numbers from Crowdsourced Street-view Images",
+   "where": "EuroCarto 2024, Vienna",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2024-05",
+   "kind": "Invited",
+   "title": "Building Information Extraction from Remote Sensing and Street-Level Imagery",
+   "where": "GeoAI Webinar, Geospatial Science and Human Security Division, Oak Ridge National Laboratory",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2023-12",
+   "kind": "Invited",
+   "title": "Building Information Extraction from Remote Sensing Data",
+   "where": "Youth Forum of Urban and Rural Planning Frontier, Chongqing University",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2023-09",
+   "kind": "Conference",
+   "title": "Towards Large-Scale Building Attribute Mapping Using Crowdsourced Images: Scene Text Recognition on Flickr",
+   "where": "ISPRS Geospatial Week, Cairo",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2023-08",
+   "kind": "Conference",
+   "title": "AI-Based Building Attributes Enrichment in OpenStreetMap Using Street-View Images",
+   "where": "International Cartographic Conference, Cape Town",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2022-07",
+   "kind": "Conference",
+   "title": "Bounding Box Regression Network for Building Height Retrieval Using a Single SAR Image",
+   "where": "IGARSS 2022, Kuala Lumpur",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2019-07",
+   "kind": "Conference",
+   "title": "Automatic Registration of SAR Image and GIS Building Footprints in Dense Urban Areas",
+   "where": "IGARSS 2019, Yokohama",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2017-03",
+   "kind": "Conference",
+   "title": "Building Height Estimation in Single SAR Image Using OSM Building Footprints",
+   "where": "JURSE 2017, Dubai",
+   "slides": null,
+   "slidesLabel": null
+  },
+  {
+   "date": "2016-07",
+   "kind": "Conference",
+   "title": "First Prismatic Building Model Reconstruction from TomoSAR Point Clouds",
+   "where": "ISPRS Congress 2016, Prague",
+   "slides": null,
+   "slidesLabel": null
+  }
+ ],
+ "reviewing": [
+  "Remote Sensing of Environment",
+  "ISPRS Journal of Photogrammetry and Remote Sensing",
+  "IEEE Transactions on Geoscience and Remote Sensing",
+  "IEEE Geoscience and Remote Sensing Letters",
+  "International Journal of Digital Earth",
+  "International Journal of Applied Earth Observation and Geoinformation",
+  "PFG",
+  "Environment and Planning B",
+  "IGARSS",
+  "NeurIPS Workshop Tackling Climate Change with Machine Learning"
+ ]
+}

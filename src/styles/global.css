@@ -1,0 +1,127 @@
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/500.css";
+@import "@fontsource/public-sans/600.css";
+
+/* Palette: a printed survey map.
+   paper   the sheet
+   ink     the black plate (text, linework)
+   slate   secondary text
+   rule    neat lines and grid
+   relief  contour brown, used only for terrain
+   water   hydrography blue: links
+   brick, amber, water also mark the three research lines (buildings, roads, water) */
+:root {
+  --paper: #f4f6f5;
+  --paper-deep: #e9eeec;
+  --ink: #17303d;
+  --slate: #566770;
+  --rule: #cdd7d9;
+  --relief: #a98c5c;
+  --water: #2a6886;
+  --water-tint: #d5e4ea;
+  --brick: #b0503a;      /* buildings on a topographic map */
+  --brick-tint: #f1d9cf;
+  --amber: #c98512;      /* roads */
+  --amber-tint: #f5e4c2;
+  --deep: #173a4d;       /* deep water: used for full-bleed bands */
+  --sand: #e8d6b0;       /* land on the deep band */
+
+  --serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --measure: 36rem;
+  --wide: 74rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --step--1: 0.875rem;
+  --step-0: 1.125rem;
+  --step-1: 1.35rem;
+  --step-2: 1.75rem;
+  --step-3: 2.4rem;
+  --step-4: clamp(2.6rem, 6.2vw, 4.6rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--step-0);
+  line-height: 1.62;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--water); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--water); outline-offset: 3px; border-radius: 1px; }
+
+h1, h2, h3 { font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: var(--step-3); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+p { margin: 0 0 1em; }
+
+.sans { font-family: var(--sans); }
+.meta { font-family: var(--sans); font-size: var(--step--1); color: var(--slate); line-height: 1.45; }
+/* Map convention: italic serif marks annotations (water names, coordinates, dates). */
+.note { font-style: italic; color: var(--slate); }
+
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem 1rem; z-index: 10; }
+
+/* Page head: title column + margin column, like a map sheet with its legend panel */
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+}
+@media (min-width: 900px) {
+  .sheet { grid-template-columns: minmax(0, 1fr) 17rem; }
+  .sheet > .margin { grid-column: 2; }
+}
+.page-head { padding: clamp(3rem, 8vw, 6rem) 0 2.5rem; border-bottom: 1px solid var(--rule); margin-bottom: 3rem; }
+.page-head h1 { font-size: var(--step-4); font-weight: 400; max-width: 16ch; }
+.page-head .lede { font-size: var(--step-1); line-height: 1.45; color: var(--slate); max-width: 34ch; margin-top: 1.25rem; }
+
+section + section { margin-top: 4.5rem; }
+.section-title { font-size: var(--step-2); margin-bottom: 1.5rem; }
+
+/* Lists of entries share one ruled-table look */
+.ruled { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.ruled > li { border-bottom: 1px solid var(--rule); padding: 1.1rem 0; }
+.row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1.5rem; align-items: baseline; }
+@media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+.row .when { font-style: italic; color: var(--slate); font-size: 1rem; }
+.row h3 { font-size: 1.2rem; font-weight: 500; }
+.row h3 a { color: var(--ink); text-decoration: none; }
+.row h3 a:hover { color: var(--water); text-decoration: underline; }
+.row p { margin: .3rem 0 0; color: var(--slate); font-size: 1.02rem; }
+
+.prose { max-width: var(--measure); }
+.prose h2 { font-size: var(--step-1); margin: 2.2em 0 .6em; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose li { margin-bottom: .45em; }
+.prose strong { font-weight: 600; }
+.prose figure { margin: 2rem 0; }
+.prose blockquote { margin: 1.5em 0; padding-left: 1.2em; border-left: 2px solid var(--relief); font-style: italic; }
+
+.tag-draft {
+  font-family: var(--sans); font-size: .72rem; font-weight: 600;
+  color: #8a5a12; background: #f3e6c8; padding: .1rem .45rem; border-radius: 2px;
+  vertical-align: .2em; margin-left: .4rem;
+}
+
+.btn-row { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--sans); font-size: .95rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* figures written in markdown: an image followed by an italic caption line */
+.prose p:has(> img) { margin: 1.8em 0; }
+.prose p:has(> img) img { border: 1px solid var(--rule); margin-bottom: .55rem; }
+.prose p:has(> img) em { display: block; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--slate); }

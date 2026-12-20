@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { site } from "../site.config";
+import portrait from "../assets/portrait.png";
+const timeline = [
+  { when: "Since 2025", what: "Research Scientist", where: "Remote Sensing Technology Institute, Earth Observation Center, German Aerospace Center (DLR)" },
+  { when: "2024", what: "Visiting Researcher", where: "GFZ Helmholtz Centre for Geosciences, Potsdam" },
+  { when: "2021–2023", what: "Guest Researcher", where: "Remote Sensing Technology Institute, DLR" },
+  { when: "2021–2024", what: "Postdoctoral Researcher", where: "Chair of Data Science in Earth Observation, Technical University of Munich" },
+  { when: "2016–2021", what: "Dr.-Ing., Data Science in Earth Observation", where: "Technical University of Munich, with DLR. Dissertation: Large-scale LoD1 Building Model Reconstruction from a Single SAR Image" },
+  { when: "2013–2016", what: "M.Sc. Earth Oriented Space Science and Technology", where: "Technical University of Munich and Wuhan University (double degree)" },
+  { when: "2008–2012", what: "B.Sc. Cartography and Geographic Information Systems", where: "Wuhan University" },
+];
+const grants = [
+  { when: "2027", what: "IEEE GRSS Project Grant (PI): multi-modal benchmark dataset for pre-disaster building vulnerability analysis" },
+  { when: "2027", what: "ISPRS Scientific Initiatives Grant (PI): ExposureTrace, with co-PI Hongchao Fan (NTNU)" },
+  { when: "2026", what: "Selected for the 16th Brazilian–German Frontiers of Science and Technology Symposium, Humboldt Foundation and CAPES (30 researchers selected from Germany)" },
+  { when: "2026", what: "TUM Data Innovation Lab project: Pop-up City" },
+  { when: "2024", what: "Helmholtz Visiting Researcher Grant, Helmholtz Association" },
+  { when: "2023", what: "Travel grant, 12th SIGSPATIAL Cup (GISCUP 2023), NSF" },
+  { when: "2016–2020", what: "DLR-DAAD Research Fellowship" },
+  { when: "2017", what: "Summer scholar, Imperial–TUM Summer School: Cities of the Future" },
+  { when: "2014, 2015", what: "TUM Scholarship for International Students" },
+  { when: "2009–2010", what: "Undergraduate Student Research Grant, Wuhan University: land-use change in Lanzhou" },
+];
+---
+<Base title="About" description={site.intro}>
+  <div class="wrap">
+    <header class="page-head sheet">
+      <div>
+        <h1>About</h1>
+        <p class="lede">{site.role}</p>
+      </div>
+      <aside class="margin">
+        <Image src={portrait} alt="Portrait of Yao Sun" width={240} densities={[1, 2]} class="portrait" />
+      </aside>
+    </header>
+
+    <section class="prose">
+      <p>I came to remote sensing from GIS and cartography, and I still think like a mapmaker: a map, or a 3D city model, is only useful if someone can act on it. My PhD at TUM showed that the 3D shape of a whole city can be recovered from a single SAR image. Since then I have moved from the shape of buildings to what they are made of, who lives in them and how they fare when disaster strikes, using street-level imagery, OpenStreetMap and, increasingly, vision-language models.</p>
+      <p>Alongside the research I work on the conditions for using AI in disaster management responsibly. I co-lead the Responsible AI Working Group of the IEEE GRSS IADF Technical Committee and lead the Roadmap Working Group of the Global Initiative on Resilience to Natural Hazards through AI Solutions.</p>
+      <p>I am based at DLR in Oberpfaffenhofen, near Munich. I am glad to hear from collaborators and from students looking for a thesis.</p>
+      <p class="btn-row"><a href={`mailto:${site.email}`}>{site.email}</a>{site.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Career</h2>
+      <ul class="ruled">
+        {timeline.map((t) => <li class="row"><span class="when">{t.when}</span><div><h3>{t.what}</h3><p>{t.where}</p></div></li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">Grants and awards</h2>
+      <ul class="ruled">
+        {grants.map((t) => <li class="row"><span class="when">{t.when}</span><div><h3 class="g">{t.what}</h3></div></li>)}
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2 class="section-title">Patent</h2>
+      <p>System and Method for Lane Marker Detection from Airborne LiDAR Surveys. Conrad M. Albrecht and Yao Sun. German patent application DE 10 2023 125379.4, filed by DLR in 2023.</p>
+    </section>
+  </div>
+</Base>
+<style>
+  .portrait { border: 1px solid var(--rule); filter: grayscale(.15); }
+  .g { font-size: 1.08rem !important; font-weight: 400 !important; }
+</style>

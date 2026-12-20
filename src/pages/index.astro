@@ -1,0 +1,178 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import hero from "../assets/hero/munich-lod2.jpg";
+import { img } from "../images";
+import Symbol from "../components/Symbol.astro";
+import LogRow from "../components/LogRow.astro";
+import Pub from "../components/Pub.astro";
+import WorldMap from "../components/WorldMap.astro";
+import { site, lines, type LineKey } from "../site.config";
+import { getLog, getWriting, getProjects, withBase, monthYear } from "../lib";
+import pubs from "../data/publications.json";
+import places from "../data/places.json";
+import portrait from "../assets/portrait.png";
+
+const allLog = await getLog();
+const log = allLog.slice(0, 5);
+const writing = (await getWriting()).slice(0, 3);
+const projects = await getProjects();
+const selected = pubs.filter((p) => p.selected).sort((a, b) => b.year - a.year).slice(0, 5);
+const keys = Object.keys(lines) as LineKey[];
+const legendImg: Record<LineKey, string> = { cities: "projects/tum2twin-campus.jpg", street: "projects/santiago-vlm.jpg", risk: "projects/quickquake-patches.jpg" };
+const firstYear = Math.min(...allLog.map((e) => e.data.date.getUTCFullYear()));
+const visited = places.filter((p) => p.kind !== "home");
+---
+<Base>
+  <section class="hero">
+    <figure class="dio">
+      <Image src={hero} alt="LoD2 building models of Munich in 3D, roofs in orange" widths={[900, 1400, 1999]} sizes="(min-width: 1100px) 50vw, 100vw" loading="eager" />
+      <figcaption class="note">Munich in LoD2. Every roof is modelled in 3D, yet the city does not know how many floors are inside. From our floor-number paper. <span class="credit">3D building data: Bayerische Vermessungsverwaltung, <a href="https://geodaten.bayern.de">geodaten.bayern.de</a> (modified), CC BY 4.0.</span></figcaption>
+    </figure>
+    <div class="wrap hero-inner">
+      <p class="who">
+        <Image src={portrait} alt="" width={64} densities={[1, 2]} class="face" />
+        <span><span class="name">Yao Sun</span><span class="meta">Remote sensing scientist, DLR</span></span>
+      </p>
+      <h1>{site.topLine}</h1>
+      <p class="intro">{site.intro}</p>
+      <p class="btn-row">
+        <a href={withBase("/research/")}>See the research</a>
+        <a href={withBase("/writing/")}>Read the writing</a>
+        <a href={`mailto:${site.email}`}>Write to me</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="legend" aria-labelledby="legend-title">
+      <h2 id="legend-title" class="section-title">Three lines of research</h2>
+      <ul class="legend-list">
+        {keys.map((k) => {
+          const ps = projects.filter((p) => p.data.line === k);
+          return (
+            <li style={`--c:${lines[k].color}`}>
+              <a class="tile" href={withBase(`/research/#${k}`)} aria-label={lines[k].name}><Image src={img(legendImg[k])!} alt="" widths={[400, 800]} sizes="(min-width: 900px) 24rem, 100vw" /></a>
+              <h3><Symbol line={k} size={22} /> {lines[k].name}</h3>
+              <p>{lines[k].summary}</p>
+              <p class="meta">
+                {ps.slice(0, 4).map((p, i) => <>{i > 0 && ", "}<a href={withBase(`/research/${p.id}/`)}>{p.data.title}</a></>)}
+                {ps.length > 4 && <>, and <a href={withBase(`/research/#${k}`)}>{ps.length - 4} more</a></>}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <div class="two">
+      <section aria-labelledby="log-title">
+        <div class="head-row">
+          <h2 id="log-title" class="section-title">Latest</h2>
+          <a class="meta" href={withBase("/log/")}>Full log, back to {firstYear}</a>
+        </div>
+        <ul class="ruled">{log.map((e) => <LogRow e={e} short />)}</ul>
+      </section>
+
+      <section aria-labelledby="writing-title">
+        <div class="head-row">
+          <h2 id="writing-title" class="section-title">Writing</h2>
+          <a class="meta" href={withBase("/writing/")}>All writing</a>
+        </div>
+        <ul class="ruled">
+          {writing.map((w) => (
+            <li>
+              <p class="meta">{w.data.line && <Symbol line={w.data.line} size={13} />} {w.data.kind === "explainer" ? "Paper explained" : w.data.kind === "essay" ? "Essay" : "Notes"}, {monthYear(w.data.date)}</p>
+              <h3 class="w-title"><a href={withBase(`/writing/${w.id}/`)}>{w.data.title}</a>{w.data.draft && <span class="tag-draft">Draft</span>}</h3>
+              <p class="dek">{w.data.dek}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="band" aria-labelledby="world-title">
+    <div class="wrap band-inner">
+      <div class="band-text">
+        <h2 id="world-title">Where the work has travelled</h2>
+        <p>Based in Munich since 2013. Since my first conference talk in 2016, the work has been presented, discussed and argued over in {visited.length} cities on six continents.</p>
+        <ul class="places">
+          {visited.slice().reverse().map((p) => <li><span class="yr">{p.years}</span> {p.name}<span class="what">{p.what}</span></li>)}
+        </ul>
+        <p class="key"><span class="k-dot"></span> presented <span class="k-ring"></span> organized <span class="k-home"></span> Munich, home base</p>
+      </div>
+      <WorldMap />
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="selected" aria-labelledby="pubs-title">
+      <div class="head-row">
+        <h2 id="pubs-title" class="section-title">Selected papers</h2>
+        <a class="meta" href={withBase("/publications/")}>All {pubs.length} publications</a>
+      </div>
+      <ul class="pubs">{selected.map((p) => <Pub p={p} />)}</ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); min-height: min(90vh, 50rem); display: flex; align-items: center; background: linear-gradient(180deg, var(--paper), #eef1ee); }
+  .dio { position: absolute; right: 0; top: 0; bottom: 0; width: 50vw; margin: 0; z-index: 0; }
+  .dio :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dio figcaption .credit { display: block; font-size: .76rem; color: var(--slate); margin-top: .15rem; }
+  .dio figcaption { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1rem; font-size: .88rem; color: var(--ink); background: rgb(244 246 245 / .9); padding: .4rem .7rem; max-width: 30rem; }
+  .hero-inner { position: relative; z-index: 1; width: 100%; padding-top: 4rem; padding-bottom: 4.5rem; }
+  .who { display: flex; align-items: center; gap: .9rem; margin: 0 0 2rem; }
+  .face { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--rule); }
+  .who .name { display: block; font-size: 1.2rem; line-height: 1.2; }
+  .hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.2rem); font-weight: 400; line-height: 1.04; letter-spacing: -0.025em; max-width: 12ch; }
+  .hero-inner > * { max-width: min(40vw, 34rem); }
+  @media (max-width: 1100px) { .hero-inner > * { max-width: none; } }
+  .intro { font-size: var(--step-1); line-height: 1.5; max-width: 33rem; margin: 2rem 0; }
+  .hero-inner { pointer-events: none; } .hero-inner > * { pointer-events: auto; }
+  @media (max-width: 1100px) {
+    .hero { flex-direction: column; align-items: stretch; }
+    .dio { position: relative; width: 100%; height: 22rem; order: 2; }
+  }
+
+  .legend { margin-top: 5rem; }
+  .legend-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .legend-list { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+  .tile { display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--rule); border-top: 4px solid var(--c); margin-bottom: 1.1rem; }
+  .tile :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+  .tile:hover :global(img) { transform: scale(1.03); }
+  .legend-list h3 { font-size: 1.3rem; margin-bottom: .6rem; display: flex; gap: .55rem; align-items: center; }
+  .legend-list p { margin: 0 0 .8rem; }
+  .legend-list .meta a { color: var(--slate); }
+  .legend-list .meta a:hover { color: var(--water); }
+
+  .two { display: grid; gap: 4.5rem; margin-top: 5rem; }
+  .two > section + section { margin-top: 0; }
+  @media (min-width: 900px) { .two { grid-template-columns: 1.15fr 1fr; gap: 4rem; } }
+  .head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .w-title { font-size: 1.25rem; margin: .25rem 0 .35rem; }
+  .w-title a { color: var(--ink); text-decoration: none; }
+  .w-title a:hover { color: var(--water); text-decoration: underline; }
+  .dek { margin: 0; color: var(--slate); font-style: italic; }
+  .ruled .meta { margin: 0; }
+
+  .band { background: var(--deep); color: #e9eef0; margin-top: 6rem; padding: 4.5rem 0; }
+  .band-inner { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 1000px) { .band-inner { grid-template-columns: 21rem 1fr; gap: 3.5rem; } }
+  .band h2 { font-size: var(--step-3); font-weight: 400; color: #fff; margin-bottom: 1rem; }
+  .band p { color: #c9d6dc; }
+  .places { list-style: none; margin: 1.5rem 0; padding: 0; font-family: var(--sans); font-size: .86rem; columns: 2; column-gap: 1.5rem; }
+  .places li { break-inside: avoid; margin-bottom: .55rem; color: #fff; line-height: 1.35; }
+  .places .yr { color: var(--sand); font-family: var(--serif); font-style: italic; font-size: .95rem; margin-right: .2rem; }
+  .places .what { display: block; color: #9fb4bd; font-size: .8rem; }
+  .key { font-family: var(--sans); font-size: .82rem; display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+  .key span { display: inline-block; width: 11px; height: 11px; margin-left: .5rem; }
+  .k-dot { background: var(--brick); border-radius: 50%; margin-left: 0 !important; }
+  .k-ring { border: 2px solid var(--brick); border-radius: 50%; }
+  .k-home { background: var(--paper); }
+
+  .selected { margin-top: 5rem; }
+  .pubs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+</style>

@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import Symbol from "./Symbol.astro";
+import { img } from "../images";
+interface Props { p: { kind: string; year: number; authors: string; title: string; venue: string; url?: string; code?: string; line?: string | null; first?: boolean; thumb?: string } }
+const { p } = Astro.props;
+const names = p.authors.split(/,\s*/);
+let shown = p.authors;
+if (names.length > 8) {
+  const me = names.findIndex((n) => n.includes("Yao Sun"));
+  const head = names.slice(0, 3);
+  const extra = me >= 3 ? ["…", names[me]] : [];
+  shown = [...head, ...extra].join(", ") + `, and ${names.length - head.length - (me >= 3 ? 1 : 0)} more`;
+}
+const parts = shown.split("Yao Sun");
+const thumb = img(p.thumb);
+---
+<li class="pub" data-line={p.line ?? "other"} data-kind={p.kind}>
+  <span class="yr note">{p.year}</span>
+  <div>
+    <h3>{p.url ? <a href={p.url}>{p.title}</a> : p.title}</h3>
+    <p class="authors">{parts.map((s, i) => <>{s}{i < parts.length - 1 && <strong>Yao Sun</strong>}</>)}</p>
+    <p class="venue">
+      {p.line && <Symbol line={p.line as any} size={14} />}
+      <em>{p.venue}</em>
+      {p.kind === "preprint" && <span class="meta"> Preprint</span>}
+      {p.code && <a class="meta" href={p.code}>Data and code</a>}
+    </p>
+  </div>
+  {thumb ? <a class="thumb" href={p.url ?? undefined} tabindex="-1" aria-hidden="true"><Image src={thumb} alt="" widths={[240, 480]} sizes="10rem" /></a> : <span />}
+</li>
+<style>
+  .pub { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 10rem; gap: 0 1.5rem; border-bottom: 1px solid var(--rule); padding: 1.1rem 0; align-items: start; }
+  @media (max-width: 700px) { .pub { grid-template-columns: 3rem minmax(0, 1fr); } .thumb { grid-column: 2; margin-top: .7rem; max-width: 14rem; } }
+  .yr { font-size: 1rem; padding-top: .1rem; }
+  h3 { font-size: 1.12rem; font-weight: 500; line-height: 1.3; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a:hover { color: var(--water); text-decoration: underline; }
+  .authors { margin: .3rem 0 .15rem; font-family: var(--sans); font-size: .86rem; color: var(--slate); line-height: 1.5; }
+  .authors strong { color: var(--ink); font-weight: 600; }
+  .venue { margin: 0; font-size: .98rem; color: var(--slate); display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: baseline; }
+  .thumb { display: block; border: 1px solid var(--rule); background: #fff; overflow: hidden; }
+  .thumb :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+</style>

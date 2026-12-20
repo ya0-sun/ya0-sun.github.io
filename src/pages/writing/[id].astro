@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Symbol from "../../components/Symbol.astro";
+import { getWriting, withBase, monthYear } from "../../lib";
+import { site } from "../../site.config";
+export async function getStaticPaths() {
+  const ws = await getWriting();
+  return ws.map((w) => ({ params: { id: w.id }, props: { w } }));
+}
+const { w } = Astro.props;
+const { Content } = await render(w);
+const kindName = { explainer: "Paper explained", essay: "Essay", notes: "Notes" };
+---
+<Base title={w.data.title} description={w.data.dek}>
+  <div class="wrap">
+    <header class="page-head sheet">
+      <div>
+        <p class="meta"><a href={withBase("/writing/")}>Writing</a>{w.data.draft && <span class="tag-draft">Draft</span>}</p>
+        <h1>{w.data.title}</h1>
+        <p class="lede dek">{w.data.dek}</p>
+      </div>
+      <aside class="margin meta side">
+        <p>{kindName[w.data.kind]}, {monthYear(w.data.date)}</p>
+        {w.data.line && <p><Symbol line={w.data.line} label /></p>}
+        {w.data.paper && <p>Based on <a href={w.data.paper.href}>{w.data.paper.label}</a></p>}
+        <p>By {site.name}</p>
+      </aside>
+    </header>
+    {w.data.cover && <figure class="cover"><Image src={w.data.cover} alt={w.data.coverAlt ?? ""} widths={[800, 1400, 2000]} sizes="(min-width: 1200px) 74rem, 100vw" />{w.data.coverCaption && <figcaption class="meta">{w.data.coverCaption}</figcaption>}</figure>}
+    <article class="prose"><Content /></article>
+  </div>
+</Base>
+<style>
+  .dek { font-style: italic; }
+  .side p { margin: 0 0 .6rem; }
+  .cover { margin: -1rem 0 3rem; }
+  .cover :global(img) { width: 100%; height: auto; border: 1px solid var(--rule); }
+  .cover figcaption { margin-top: .5rem; max-width: 48rem; }
+</style>

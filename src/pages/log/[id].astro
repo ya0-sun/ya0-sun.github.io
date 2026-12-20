@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { getLog, withBase, monthYear, excerpt } from "../../lib";
+export async function getStaticPaths() {
+  const all = await getLog();
+  return all.map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+const cats = { research: "Research", teaching: "Teaching and students", community: "Community" };
+---
+<Base title={e.data.title} description={excerpt(e.body)}>
+  <div class="wrap">
+    <header class="page-head sheet">
+      <div>
+        <p class="meta"><a href={withBase("/log/")}>Log</a>{e.data.draft && <span class="tag-draft">Draft</span>}</p>
+        <h1 class="t">{e.data.title}</h1>
+      </div>
+      <aside class="margin meta side">
+        <p class="note big">{e.data.when ?? monthYear(e.data.date)}</p>
+        {e.data.place && <p>{e.data.place}</p>}
+        <p>{cats[e.data.category]}</p>
+        {e.data.linkedin && <p><a href={e.data.linkedin}>Discuss on LinkedIn</a></p>}
+      </aside>
+    </header>
+    {e.data.photo && <figure class="photo"><Image src={e.data.photo} alt={e.data.photoAlt ?? ""} widths={[720, 1200]} sizes="(min-width: 900px) 48rem, 100vw" /></figure>}
+    <article class="prose"><Content /></article>
+  </div>
+</Base>
+<style>
+  .t { font-size: var(--step-3) !important; max-width: 22ch !important; }
+  .side p { margin: 0 0 .4rem; }
+  .big { font-size: 1.15rem; }
+  .photo { margin: 0 0 2.5rem; max-width: 48rem; }
+</style>

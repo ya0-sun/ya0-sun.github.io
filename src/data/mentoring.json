@@ -1,0 +1,28 @@
+{
+  "theses": [
+    {"name": "Valerio Costa", "title": "A Workflow for the Curation and Semantic Annotation of Street-View Imagery", "at": "DLR", "years": "2025–2026", "status": "ongoing"},
+    {"name": "Ahmed Abdelsalam", "title": "Multi-modal Building Characterization using Vision Language Models", "at": "DLR, with TUM", "years": "2025–2026", "status": "defended", "note": "First results presented at EGU26"},
+    {"name": "Sumeer Koirala", "title": "Window Reconstruction from Street-view Images", "at": "TUM", "years": "2024"},
+    {"name": "Yifan Tian", "title": "Estimating the Number of Building Stories from Open Street Level Images", "at": "TUM", "years": "2023–2024", "note": "Published at EuroCarto 2024; dataset paper on arXiv"},
+    {"name": "Jianming Zhou", "title": "A Comprehensive Study on the Development and Quality of OpenStreetMap", "at": "TUM", "years": "2023"},
+    {"name": "Tao Wu", "title": "Predicting Building Age using Mapillary Street-view Images", "at": "TUM", "years": "2022–2023"},
+    {"name": "Wenlu Sun", "title": "A Generative AI Model of Urban Spaces in the Face of Climate Change", "at": "TUM", "years": "2022–2023", "note": "Published at IGARSS 2023"}
+  ],
+  "projects": [
+    {"title": "Pop-up City: Layered Urban Asset Reconstruction from Single Images", "context": "TUM Data Innovation Lab, with TUM Chair of Geoinformatics", "years": "2026–2027"},
+    {"title": "SAR Image Simulation of Earthquake-induced Building Damage", "who": "Colin Moldenhauer", "context": "TUM Remote Sensing Seminar", "years": "2023–2024"},
+    {"title": "Literature Review: Remote Sensing for Detecting Earthquake-induced Building Damage", "who": "Congyue Ren", "context": "TUM Geodetic Seminar", "years": "2023–2024"},
+    {"title": "Building Attribute Assessment in OpenStreetMap", "who": "Afreen Abdul Khaleel", "context": "TUM Remote Sensing Seminar", "years": "2022–2023"},
+    {"title": "Building Footprint Quality Assessment in OpenStreetMap", "who": "Manap Shymyr", "context": "TUM Remote Sensing Seminar", "years": "2022–2023"},
+    {"title": "Information Extraction from Street View Images", "who": "Yifan Tian", "context": "TUM Remote Sensing Seminar", "years": "2022–2023"},
+    {"title": "Building height from SAR imagery: dataset for deep learning", "who": "Marco Spagnolli", "context": "TUM Remote Sensing Seminar", "years": "2021–2022"},
+    {"title": "Automatic Registration of SAR Images and GIS Data", "who": "Wenyu Yang", "context": "TUM Remote Sensing Seminar", "years": "2017–2018"}
+  ],
+  "committees": [
+    {"who": "Zhenjiang Li", "title": "Climate Change, Human Mobility, and Health in Mozambique: A Geospatial and Field-Based Study", "where": "PhD Program in Epidemiology and Biostatistics, University of Zurich", "since": "2026"}
+  ],
+  "teaching": [
+    {"course": "Remote Sensing: Selected Topics", "level": "Master course, lecturer", "where": "TUM", "when": "Winter 2024–25"},
+    {"course": "Numerical Modeling", "level": "Master course, teaching assistant", "where": "TUM", "when": "Winter 2014–15"}
+  ]
+}

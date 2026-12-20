@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site.config";
+import m from "../data/mentoring.json";
+---
+<Base title="Mentoring" description="Master's theses, student projects, PhD committees and teaching.">
+  <div class="wrap">
+    <header class="page-head sheet">
+      <div>
+        <h1>Mentoring</h1>
+        <p class="lede">Several of these theses became papers, datasets and conference talks.</p>
+      </div>
+      <aside class="margin meta">
+        <p><strong class="sans">Looking for a thesis topic?</strong> I supervise master's theses at DLR, usually together with TUM. Topics for 2027 will be listed here. Until then, <a href={`mailto:${site.email}`}>write to me</a> with your CV and the line of research that interests you.</p>
+      </aside>
+    </header>
+
+    <section>
+      <h2 class="section-title">Master's theses</h2>
+      <ul class="ruled">
+        {m.theses.map((t) => (
+          <li class="row">
+            <span class="when">{t.years}</span>
+            <div>
+              <h3>{t.title}</h3>
+              <p>{t.name}, {t.at}{t.status === "ongoing" && <span class="meta"> In progress</span>}</p>
+              {t.note && <p class="meta">{t.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">Student projects and seminars</h2>
+      <ul class="ruled">
+        {m.projects.map((t) => (
+          <li class="row">
+            <span class="when">{t.years}</span>
+            <div><h3>{t.title}</h3><p>{t.who ? `${t.who}, ` : ""}{t.context}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="cols">
+      <div>
+        <h2 class="section-title">PhD committees</h2>
+        <ul class="ruled">
+          {m.committees.map((c) => (
+            <li><h3 class="h">{c.who}</h3><p>{c.title}</p><p class="meta">{c.where}, since {c.since}</p></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="section-title">Teaching</h2>
+        <ul class="ruled">
+          {m.teaching.map((c) => (
+            <li><h3 class="h">{c.course}</h3><p class="meta">{c.level}, {c.where}, {c.when}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .cols { display: grid; gap: 4rem; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
+  .h { font-size: 1.15rem; }
+  .cols p { margin: .3rem 0 0; }
+  .margin strong { display: block; margin-bottom: .3rem; color: var(--ink); }
+</style>

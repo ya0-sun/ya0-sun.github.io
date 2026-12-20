@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib";
+---
+<Base title="Not found">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Off the map</h1>
+      <p class="lede">This page does not exist, or it moved when the site was rebuilt. Start again from the <a href={withBase("/")}>home page</a> or the <a href={withBase("/log/")}>log</a>.</p>
+    </header>
+  </div>
+</Base>

@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import a from "../data/activities.json";
+import WorldMap from "../components/WorldMap.astro";
+import { withBase } from "../lib";
+const years = [...new Set(a.organized.map((o) => o.year))];
+---
+<Base title="Activities" description="Roles in the scientific community, sessions and workshops organized, talks and reviewing.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Activities</h1>
+      <p class="lede">Building the community around responsible AI for Earth observation and disaster risk.</p>
+    </header>
+
+    <figure class="mapbox"><WorldMap /><figcaption class="meta">Conferences, workshops and research visits since 2016. The square marks Munich, where I have been based since 2013.</figcaption></figure>
+
+    <section>
+      <h2 class="section-title">Roles</h2>
+      <ul class="ruled">
+        {a.roles.map((r) => (
+          <li class="row">
+            <span class="when">{r.until ? `${r.since}–${r.until}` : `Since ${r.since}`}</span>
+            <div><h3>{r.role}</h3><p>{r.org}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">Sessions, workshops, tutorials and symposia</h2>
+      {years.map((y) => (
+        <div class="yblock">
+          <p class="y">{y}</p>
+          <ul class="ruled">
+            {a.organized.filter((o) => o.year === y).map((o) => (
+              <li><p class="meta t">{o.type}, {o.event}, {o.place}</p><h3 class="h">{o.title}</h3></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h2 class="section-title">Talks</h2>
+      <ul class="ruled">
+        {a.talks.map((t) => (
+          <li class="row">
+            <span class="when">{t.date.slice(0, 4)}</span>
+            <div>
+              <h3>{t.title}</h3>
+              <p>{t.kind === "Conference" ? "" : `${t.kind}, `}{t.where}</p>
+              {t.slides && <p class="meta"><a href={withBase(t.slides)}>{t.slidesLabel ?? "Slides (PDF)"}</a></p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2 class="section-title">Reviewing</h2>
+      <p>Since 2017 for {a.reviewing.join(", ")}.</p>
+    </section>
+  </div>
+</Base>
+<style>
+  .mapbox { margin: 0 0 4.5rem; }
+  .mapbox figcaption { margin-top: .6rem; }
+  .yblock { display: grid; gap: .5rem 2rem; margin-bottom: 2.5rem; }
+  @media (min-width: 900px) { .yblock { grid-template-columns: 7.5rem 1fr; } }
+  .y { font-size: var(--step-1); color: var(--relief); margin: 0; padding-top: .9rem; }
+  .t { margin: 0 0 .25rem; }
+  .h { font-size: 1.15rem; }
+</style>

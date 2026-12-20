@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+import { site } from "../site.config";
+import { withBase, getLog, monthYear } from "../lib";
+interface Props { title?: string; description?: string; wide?: boolean }
+const { title, description = site.intro } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.title}`;
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
+const latest = (await getLog())[0];
+const updated = latest ? monthYear(latest.data.date) : String(new Date().getFullYear());
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Yao Sun: log" href={withBase("/rss.xml")} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap bar">
+        <a class="brand" href={withBase("/")}>{site.name}</a>
+        <nav aria-label="Main">
+          <ul>
+            {site.nav.map((n) => (
+              <li><a href={withBase(n.href)} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap foot">
+        <div>
+          <p class="foot-name">{site.title}</p>
+          <p class="meta">{site.role}</p>
+        </div>
+        <ul class="meta foot-links">
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          {site.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href={withBase("/rss.xml")}>RSS</a></li>
+        </ul>
+        <div class="scalebar" aria-hidden="true">
+          <svg width="160" height="22" viewBox="0 0 160 22">
+            <rect x="0.5" y="8.5" width="40" height="5" fill="var(--ink)" />
+            <rect x="40.5" y="8.5" width="40" height="5" fill="var(--paper)" stroke="var(--ink)" />
+            <rect x="80.5" y="8.5" width="40" height="5" fill="var(--ink)" />
+            <rect x="120.5" y="8.5" width="39" height="5" fill="var(--paper)" stroke="var(--ink)" />
+          </svg>
+          <span class="note">Last updated {updated}</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  .site-head { border-bottom: 1px solid var(--rule); background: var(--paper); position: relative; z-index: 2; }
+  .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.1rem; padding-bottom: 1rem; flex-wrap: wrap; }
+  .brand { font-size: 1.3rem; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  nav ul { display: flex; flex-wrap: wrap; gap: .2rem 1.35rem; list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: .92rem; }
+  nav a { color: var(--slate); text-decoration: none; padding: .2rem 0; }
+  nav a:hover { color: var(--ink); }
+  nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--water); }
+  main { min-height: 60vh; }
+  .site-foot { margin-top: 7rem; border-top: 1px solid var(--rule); background: var(--paper-deep); }
+  .foot { display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2.5rem; padding-bottom: 3rem; }
+  @media (min-width: 800px) { .foot { grid-template-columns: 1.3fr 1fr auto; align-items: start; } }
+  .foot-name { font-size: 1.15rem; margin: 0 0 .2rem; }
+  .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+  .foot-links a { color: var(--ink); text-decoration: none; }
+  .foot-links a:hover { color: var(--water); text-decoration: underline; }
+  .scalebar { display: grid; gap: .25rem; justify-items: start; }
+  .scalebar .note { font-size: .9rem; }
+</style>

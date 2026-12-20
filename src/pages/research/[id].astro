@@ -1,0 +1,60 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Symbol from "../../components/Symbol.astro";
+import Pub from "../../components/Pub.astro";
+import { getProjects, withBase } from "../../lib";
+import pubs from "../../data/publications.json";
+import { Image } from "astro:assets";
+import { lines } from "../../site.config";
+export async function getStaticPaths() {
+  const ps = await getProjects();
+  return ps.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const related = pubs.filter((x) => x.line === p.data.line && x.first).sort((a, b) => b.year - a.year).slice(0, 4);
+---
+<Base title={p.data.title} description={p.data.summary}>
+  <div class="wrap">
+    <header class="page-head sheet">
+      <div>
+        <p class="meta"><a href={withBase("/research/")}>Research</a></p>
+        <h1>{p.data.title}{p.data.draft && <span class="tag-draft">Draft</span>}</h1>
+        <p class="lede">{p.data.summary}</p>
+      </div>
+      <aside class="margin legend-panel">
+        <Symbol line={p.data.line} label />
+        <dl class="meta">
+          <dt>Years</dt><dd>{p.data.years}</dd>
+          <dt>My role</dt><dd>{p.data.role}</dd>
+        </dl>
+        {p.data.links.length > 0 && (
+          <ul class="links">{p.data.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        )}
+      </aside>
+    </header>
+    {p.data.cover && <figure class="cover"><Image src={p.data.cover} alt={p.data.coverAlt ?? ""} widths={[800, 1400, 2000]} sizes="(min-width: 1200px) 74rem, 100vw" />{p.data.coverCaption && <figcaption class="meta">{p.data.coverCaption}</figcaption>}</figure>}
+    <article class="prose"><Content /></article>
+    {related.length > 0 && (
+      <section class="related">
+        <h2 class="section-title">Related first-author papers</h2>
+        <ul class="pubs">{related.map((x) => <Pub p={x} />)}</ul>
+      </section>
+    )}
+  </div>
+</Base>
+<style>
+  .banner { max-width: 40rem; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--rule); border-top: 4px solid var(--c); margin: -1rem 0 3rem; }
+  .banner :global(svg) { width: 100%; height: 100%; display: block; }
+  .cover { margin: -1rem 0 3rem; }
+  .cover :global(img) { width: 100%; height: auto; border: 1px solid var(--rule); }
+  .cover figcaption { margin-top: .5rem; max-width: 48rem; }
+  .legend-panel { border: 1px solid var(--rule); padding: 1.1rem 1.2rem; align-self: end; background: var(--paper); }
+  dl { margin: 1rem 0 0; display: grid; gap: .1rem; }
+  dt { color: var(--ink); font-weight: 600; margin-top: .5rem; }
+  dd { margin: 0; }
+  .links { list-style: none; padding: 0; margin: 1rem 0 0; font-family: var(--sans); font-size: .9rem; display: grid; gap: .3rem; }
+  .related { margin-top: 4.5rem; }
+  .pubs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+</style>

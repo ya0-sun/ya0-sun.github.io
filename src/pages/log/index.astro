@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import LogRow from "../../components/LogRow.astro";
+import { getLog } from "../../lib";
+const all = await getLog();
+const years = [...new Set(all.map((e) => e.data.date.getUTCFullYear()))];
+const cats = { research: "Research", teaching: "Teaching and students", community: "Community" };
+---
+<Base title="Log" description="What I have been doing: papers, talks, sessions, students and visits.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Log</h1>
+      <p class="lede">Papers, talks, sessions, students and visits, newest first. Updated on Fridays.</p>
+    </header>
+    <p class="filters sans" role="group" aria-label="Show">
+      <button type="button" aria-pressed="true" data-cat="all">Everything</button>
+      {Object.entries(cats).map(([k, v]) => <button type="button" aria-pressed="false" data-cat={k}>{v}</button>)}
+    </p>
+    {years.map((y) => (
+      <section class="year" data-year={y}>
+        <h2 class="yr">{y}</h2>
+        <ul class="ruled">
+          {all.filter((e) => e.data.date.getUTCFullYear() === y).map((e) => (
+            <LogRow e={e} />
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filters button");
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const cat = b.dataset.cat;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      document.querySelectorAll<HTMLElement>(".item").forEach((it) => {
+        it.hidden = cat !== "all" && it.dataset.cat !== cat;
+      });
+      document.querySelectorAll<HTMLElement>(".year").forEach((s) => {
+        s.hidden = !s.querySelector(".item:not([hidden])");
+      });
+    })
+  );
+</script>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 3rem; }
+  .filters button {
+    font: inherit; font-size: .9rem; color: var(--slate); background: none; cursor: pointer;
+    border: 1px solid var(--rule); border-radius: 2px; padding: .35rem .8rem;
+  }
+  .filters button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+  .year { display: grid; gap: 1rem 2rem; }
+  @media (min-width: 900px) { .year { grid-template-columns: 6rem 1fr; } }
+  .yr { font-size: var(--step-2); font-weight: 400; color: var(--relief); }
+  .ruled :global(.item[hidden]) { display: none; }
+</style>

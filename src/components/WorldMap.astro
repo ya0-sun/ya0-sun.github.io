@@ -1,0 +1,45 @@
+---
+// Where the work has travelled: drawn at build time from Natural Earth (world-atlas) with d3-geo.
+import { geoNaturalEarth1, geoPath, geoGraticule10 } from "d3-geo";
+import { feature } from "topojson-client";
+import land110 from "world-atlas/land-110m.json";
+import places from "../data/places.json";
+
+const W = 960, H = 470;
+const land = feature(land110 as any, (land110 as any).objects.land) as any;
+const projection = geoNaturalEarth1().rotate([-20, 0]).fitExtent([[10, 10], [W - 10, H - 10]], { type: "Sphere" } as any);
+const path = geoPath(projection);
+const landD = path(land) ?? "";
+const gratD = path(geoGraticule10()) ?? "";
+const sphereD = path({ type: "Sphere" } as any) ?? "";
+const pts = places.map((p) => ({ ...p, xy: projection([p.lon, p.lat])! }));
+---
+<figure class="world">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="World map of the places where I studied, presented and organized sessions">
+    <path d={sphereD} class="sea" />
+    <path d={gratD} class="grat" />
+    <path d={landD} class="land" />
+    {pts.filter((p) => p.kind === "home").map((p) => (
+      <g transform={`translate(${p.xy[0]} ${p.xy[1]})`}><rect x="-6" y="-6" width="12" height="12" class="home" /></g>
+    ))}
+    {pts.filter((p) => p.kind !== "home").map((p) => (
+      <g transform={`translate(${p.xy[0]} ${p.xy[1]})`}>
+        <circle r="7" class={p.kind === "organized" ? "ring" : "halo"} />
+        <circle r="3.6" class="dot" />
+        {p.label && <text x={(p as any).anchor === "end" ? -10 : 10} y="4" text-anchor={(p as any).anchor === "end" ? "end" : "start"}>{p.name}</text>}
+      </g>
+    ))}
+  </svg>
+</figure>
+<style>
+  .world { margin: 0; }
+  svg { width: 100%; height: auto; display: block; }
+  .sea { fill: #1d4559; }
+  .grat { fill: none; stroke: #3b6378; stroke-width: .6; }
+  .land { fill: var(--sand); stroke: #c9b58c; stroke-width: .5; }
+  .dot { fill: var(--brick); }
+  .halo { fill: rgb(176 80 58 / .25); }
+  .ring { fill: none; stroke: var(--brick); stroke-width: 1.6; }
+  .home { fill: var(--deep); stroke: var(--paper); stroke-width: 2; }
+  text { font-family: var(--serif); font-style: italic; font-size: 14px; fill: var(--ink); paint-order: stroke; stroke: var(--sand); stroke-width: 3px; stroke-linejoin: round; }
+</style>

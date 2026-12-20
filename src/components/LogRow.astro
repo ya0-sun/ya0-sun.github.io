@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { excerpt, monthYear, withBase } from "../lib";
+interface Props { e: CollectionEntry<"log">; short?: boolean }
+const { e, short = false } = Astro.props;
+const when = e.data.when ?? monthYear(e.data.date);
+const href = withBase(`/log/${e.id}/`);
+---
+<li class:list={["row item", { "has-photo": !!e.data.photo, short }]} data-cat={e.data.category}>
+  <span class="when">{when}</span>
+  <div>
+    <h3>
+      <a href={href}>{e.data.title}</a>
+      {e.data.draft && <span class="tag-draft">Draft</span>}
+    </h3>
+    {!short && <p>{excerpt(e.body)}</p>}
+    {!short && e.data.place && <p class="meta">{e.data.place}</p>}
+  </div>
+  {e.data.photo && <a class="lthumb" href={href} tabindex="-1" aria-hidden="true"><Image src={e.data.photo} alt="" widths={[240, 480]} sizes="9rem" /></a>}
+</li>
+<style>
+  .has-photo { grid-template-columns: 7.5rem minmax(0, 1fr) 9rem; }
+  .has-photo.short { grid-template-columns: 7.5rem minmax(0, 1fr) 5.5rem; }
+  .lthumb { display: block; border: 1px solid var(--rule); background: #fff; overflow: hidden; align-self: start; }
+  .lthumb :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+  @media (max-width: 600px) { .has-photo, .has-photo.short { grid-template-columns: 1fr; } .lthumb { max-width: 14rem; margin-top: .6rem; } }
+</style>
