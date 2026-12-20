@@ -30,6 +30,13 @@ import { withBase } from "../lib";
           </li>
         ))}
       </ul>
+      <h2 class="section-title sub-title">Reviewing</h2>
+      <ul class="ruled">
+        <li class="item">
+          <p class="when">Since 2017</p>
+          <p class="detail">{a.reviewing.join(", ")}</p>
+        </li>
+      </ul>
     </section>
 
     <section>
@@ -59,11 +66,6 @@ import { withBase } from "../lib";
       </ul>
     </section>
     </div>
-
-    <section class="prose">
-      <h2 class="section-title">Reviewing</h2>
-      <p>Since 2017 for {a.reviewing.join(", ")}.</p>
-    </section>
   </div>
 </Base>
 <style>
@@ -75,6 +77,7 @@ import { withBase } from "../lib";
   @media (min-width: 1000px) { .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; } }
   .cols > section { margin: 0; padding: 0; }
   .cols :global(.section-title) { margin-top: 0; }
+  .cols :global(.section-title.sub-title) { margin-top: 3rem; }
   .item { padding: 1rem 0 1.1rem; }
   .item .when { margin: 0 0 .3rem; font-style: italic; font-size: .92rem; color: var(--slate); }
   .item h3 { margin: 0; font-size: 1.05rem; font-weight: 500; line-height: 1.35; }
