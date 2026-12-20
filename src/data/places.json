@@ -28,6 +28,42 @@
   "country": "United Arab Emirates"
  },
  {
+  "name": "Burghausen",
+  "lat": 48.17,
+  "lon": 12.83,
+  "kind": "visit",
+  "years": "2017",
+  "what": "Imperial–TUM Summer School: Cities of the Future",
+  "country": "Germany"
+ },
+ {
+  "name": "Aachen",
+  "lat": 50.78,
+  "lon": 6.08,
+  "kind": "talk",
+  "years": "2018",
+  "what": "EUSAR",
+  "country": "Germany"
+ },
+ {
+  "name": "Vannes",
+  "lat": 47.66,
+  "lon": -2.76,
+  "kind": "talk",
+  "years": "2019",
+  "what": "JURSE",
+  "country": "France"
+ },
+ {
+  "name": "Milan",
+  "lat": 45.46,
+  "lon": 9.19,
+  "kind": "visit",
+  "years": "2019",
+  "what": "Symposium on Geometry Processing (SGP)",
+  "country": "Italy"
+ },
+ {
   "name": "Yokohama",
   "lat": 35.44,
   "lon": 139.64,

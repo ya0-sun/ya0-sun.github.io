@@ -2,6 +2,7 @@
 title: "JURSE 2019: building heights with fully convolutional networks"
 date: 2019-05-01
 when: "2019"
+place: "Vannes, France"
 category: research
 ---
 
