@@ -1,0 +1,140 @@
+---
+// A slowly turning globe of the places where the work has been presented.
+// Drawn in the browser with d3-geo (orthographic projection); drag to turn it.
+import places from "../data/places.json";
+const data = JSON.stringify(places.map((p) => ({ n: p.name, lon: p.lon, lat: p.lat, k: p.kind, y: p.years, w: p.what })));
+---
+<figure class="globe" data-places={data}>
+  <svg viewBox="0 0 600 600" role="img" aria-label="A globe marking the cities where I have presented, organized sessions, or where co-authors presented our work. Drag to turn it.">
+    <defs>
+      <radialGradient id="g-shade" cx="38%" cy="32%" r="75%">
+        <stop offset="0%" stop-color="#fff" stop-opacity=".16" />
+        <stop offset="70%" stop-color="#fff" stop-opacity="0" />
+        <stop offset="100%" stop-color="#000" stop-opacity=".22" />
+      </radialGradient>
+    </defs>
+    <path class="sea" />
+    <path class="grat" />
+    <path class="land" />
+    <g class="pts"></g>
+    <circle class="shade" cx="300" cy="300" r="288" fill="url(#g-shade)" />
+  </svg>
+  <figcaption>
+    <p class="hint" aria-live="polite">Drag to turn the globe. Point at a dot to see the place.</p>
+    <p class="key"><span><i class="k-dot"></i>presented</span><span><i class="k-ring"></i>organized</span><span><i class="k-co"></i>presented by co-authors</span><span><i class="k-home"></i>Munich, home base</span></p>
+  </figcaption>
+</figure>
+
+<script>
+  import { geoOrthographic, geoPath, geoGraticule10, geoDistance } from "d3-geo";
+  import { feature } from "topojson-client";
+  import land110 from "world-atlas/land-110m.json";
+
+  type P = { n: string; lon: number; lat: number; k: string; y: string; w?: string };
+  const NS = "http://www.w3.org/2000/svg";
+
+  for (const fig of document.querySelectorAll<HTMLElement>("figure.globe")) {
+    const places: P[] = JSON.parse(fig.dataset.places || "[]");
+    const svg = fig.querySelector("svg")!;
+    const sea = svg.querySelector<SVGPathElement>(".sea")!;
+    const grat = svg.querySelector<SVGPathElement>(".grat")!;
+    const landEl = svg.querySelector<SVGPathElement>(".land")!;
+    const g = svg.querySelector<SVGGElement>(".pts")!;
+    const hint = fig.querySelector<HTMLElement>(".hint")!;
+    const land = feature(land110 as any, (land110 as any).objects.land) as any;
+    const graticule = geoGraticule10();
+
+    const proj = geoOrthographic().scale(288).translate([300, 300]).clipAngle(90).precision(0.6);
+    const path = geoPath(proj);
+    let rot: [number, number] = [-11.6, -30]; // start over Europe, Munich near the centre
+
+    // one SVG group per place, reused every frame
+    const marks = places.map((p) => {
+      const el = document.createElementNS(NS, "g");
+      el.setAttribute("class", `m ${p.k}`);
+      if (p.k === "home") {
+        const r = document.createElementNS(NS, "rect");
+        r.setAttribute("x", "-5"); r.setAttribute("y", "-5"); r.setAttribute("width", "10"); r.setAttribute("height", "10");
+        el.appendChild(r);
+      } else {
+        if (p.k !== "coauthor") { const h = document.createElementNS(NS, "circle"); h.setAttribute("r", "9"); h.setAttribute("class", p.k === "organized" ? "ring" : "halo"); el.appendChild(h); }
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("r", p.k === "coauthor" ? "4.5" : "4.6"); c.setAttribute("class", p.k === "coauthor" ? "co" : "dot"); el.appendChild(c);
+      }
+      const t = document.createElementNS(NS, "title");
+      t.textContent = `${p.n}, ${p.y}${p.w ? ` · ${p.w}` : ""}`;
+      el.appendChild(t);
+      el.addEventListener("pointerenter", () => { hint.textContent = t.textContent!; });
+      g.appendChild(el);
+      return { p, el };
+    });
+
+    function draw() {
+      proj.rotate(rot);
+      sea.setAttribute("d", path({ type: "Sphere" } as any) ?? "");
+      grat.setAttribute("d", path(graticule) ?? "");
+      landEl.setAttribute("d", path(land) ?? "");
+      const centre: [number, number] = [-rot[0], -rot[1]];
+      for (const { p, el } of marks) {
+        const visible = geoDistance([p.lon, p.lat], centre) < Math.PI / 2 - 0.02;
+        if (!visible) { el.setAttribute("display", "none"); continue; }
+        const [x, y] = proj([p.lon, p.lat])!;
+        el.removeAttribute("display");
+        el.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      }
+    }
+
+    // gentle auto-rotation, paused while dragging and for a moment after
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let dragging = false, last = performance.now(), resumeAt = 0, inView = true;
+    function tick(now: number) {
+      const dt = Math.min(64, now - last); last = now;
+      if (!reduce && !dragging && now > resumeAt && inView) { rot = [rot[0] + dt * 0.006, rot[1]]; draw(); }
+      requestAnimationFrame(tick);
+    }
+    new IntersectionObserver((e) => { inView = e[0].isIntersecting; }).observe(svg);
+
+    let start: { x: number; y: number; r: [number, number] } | null = null;
+    svg.addEventListener("pointerdown", (e) => {
+      dragging = true; svg.setPointerCapture(e.pointerId);
+      start = { x: e.clientX, y: e.clientY, r: [...rot] as [number, number] };
+      fig.classList.add("grabbing");
+    });
+    svg.addEventListener("pointermove", (e) => {
+      if (!dragging || !start) return;
+      const k = 180 / (svg.getBoundingClientRect().width * 0.9);
+      rot = [start.r[0] + (e.clientX - start.x) * k, Math.max(-75, Math.min(75, start.r[1] - (e.clientY - start.y) * k))];
+      draw();
+    });
+    const end = () => { dragging = false; start = null; resumeAt = performance.now() + 2500; fig.classList.remove("grabbing"); };
+    svg.addEventListener("pointerup", end);
+    svg.addEventListener("pointercancel", end);
+
+    draw();
+    requestAnimationFrame(tick);
+  }
+</script>
+
+<style>
+  .globe { margin: 0; }
+  svg { display: block; width: 100%; height: auto; max-width: 34rem; margin: 0 auto; cursor: grab; touch-action: none; user-select: none; }
+  .globe.grabbing svg { cursor: grabbing; }
+  .sea { fill: var(--deep); }
+  .grat { fill: none; stroke: #fff; stroke-opacity: .09; stroke-width: .7; }
+  .land { fill: var(--sand); stroke: #c9b48a; stroke-width: .5; }
+  .shade { pointer-events: none; }
+  .pts :global(.halo) { fill: var(--brick); fill-opacity: .25; }
+  .pts :global(.ring) { fill: none; stroke: var(--brick); stroke-width: 1.8; }
+  .pts :global(.dot) { fill: var(--brick); stroke: #fff; stroke-width: 1.2; }
+  .pts :global(.co) { fill: rgb(23 58 77 / .35); stroke: var(--amber); stroke-width: 2; }
+  .pts :global(rect) { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+  .pts :global(.m) { cursor: pointer; }
+  figcaption { max-width: 34rem; margin: .8rem auto 0; }
+  .hint { margin: 0 0 .5rem; font-size: .9rem; color: var(--slate); min-height: 1.4em; text-align: center; }
+  .key { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1rem; margin: 0; font-size: .82rem; color: var(--slate); }
+  .key span { white-space: nowrap; display: inline-flex; align-items: center; gap: .4rem; }
+  .key i { display: inline-block; width: 10px; height: 10px; }
+  .k-dot { background: var(--brick); border-radius: 50%; }
+  .k-ring { border: 2px solid var(--brick); border-radius: 50%; }
+  .k-co { border: 2px solid var(--amber); border-radius: 50%; }
+  .k-home { background: var(--paper); border: 1.5px solid var(--ink); }
+</style>

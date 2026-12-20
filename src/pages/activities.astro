@@ -1,17 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
 import a from "../data/activities.json";
-import WorldMap from "../components/WorldMap.astro";
+import Globe from "../components/Globe.astro";
+import places from "../data/places.json";
+const visited = places.filter((p) => p.kind !== "home");
+const countries = new Set(visited.map((p) => p.country)).size;
 import { withBase } from "../lib";
 ---
 <Base title="Activities" description="Roles in the scientific community, sessions and workshops organized, talks and reviewing.">
   <div class="wrap">
-    <header class="page-head">
-      <h1>Activities</h1>
-      <p class="lede">Building the community around responsible AI for Earth observation and disaster risk.</p>
-    </header>
-
-    <figure class="mapbox"><WorldMap /><figcaption class="meta">Conferences, workshops and research visits since 2016. The square marks Munich, where I have been based since 2013.</figcaption></figure>
+    <div class="top">
+      <header class="page-head">
+        <h1>Activities</h1>
+        <p class="lede">Building the community around responsible AI for Earth observation and disaster risk.</p>
+        <p class="count">{visited.length} cities in {countries} countries since 2016: where I presented, where I organized sessions, and where co-authors presented our work. Munich has been home since 2013.</p>
+      </header>
+      <Globe />
+    </div>
 
     <div class="cols">
     <section>
@@ -62,8 +67,10 @@ import { withBase } from "../lib";
   </div>
 </Base>
 <style>
-  .mapbox { margin: 0 0 4.5rem; }
-  .mapbox figcaption { margin-top: .6rem; }
+  .top { display: grid; gap: 2rem; align-items: center; margin-bottom: 4.5rem; padding-top: 2rem; }
+  @media (min-width: 1000px) { .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; } }
+  .top .page-head { margin-bottom: 0; border-bottom: 0; }
+  .count { color: var(--slate); max-width: 30rem; margin-top: 1.5rem; }
   .cols { display: grid; gap: 3.5rem; align-items: start; }
   @media (min-width: 1000px) { .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; } }
   .cols > section { margin: 0; padding: 0; }
