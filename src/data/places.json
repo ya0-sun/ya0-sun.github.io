@@ -6,7 +6,8 @@
   "kind": "home",
   "years": "Since 2013",
   "what": "TUM, then DLR in Oberpfaffenhofen",
-  "country": "Germany"
+  "country": "Germany",
+  "iso": "de"
  },
  {
   "name": "Prague",
@@ -15,7 +16,8 @@
   "kind": "talk",
   "years": "2016",
   "what": "ISPRS Congress",
-  "country": "Czechia"
+  "country": "Czechia",
+  "iso": "cz"
  },
  {
   "name": "Dubai",
@@ -25,7 +27,8 @@
   "years": "2017",
   "what": "JURSE",
   "label": true,
-  "country": "United Arab Emirates"
+  "country": "United Arab Emirates",
+  "iso": "ae"
  },
  {
   "name": "Burghausen",
@@ -34,7 +37,8 @@
   "kind": "visit",
   "years": "2017",
   "what": "Imperial–TUM Summer School: Cities of the Future",
-  "country": "Germany"
+  "country": "Germany",
+  "iso": "de"
  },
  {
   "name": "Aachen",
@@ -43,7 +47,8 @@
   "kind": "talk",
   "years": "2018",
   "what": "EUSAR",
-  "country": "Germany"
+  "country": "Germany",
+  "iso": "de"
  },
  {
   "name": "Vannes",
@@ -52,7 +57,8 @@
   "kind": "talk",
   "years": "2019",
   "what": "JURSE",
-  "country": "France"
+  "country": "France",
+  "iso": "fr"
  },
  {
   "name": "Milan",
@@ -61,7 +67,8 @@
   "kind": "visit",
   "years": "2019",
   "what": "Symposium on Geometry Processing (SGP)",
-  "country": "Italy"
+  "country": "Italy",
+  "iso": "it"
  },
  {
   "name": "Yokohama",
@@ -71,7 +78,8 @@
   "years": "2019",
   "what": "IGARSS",
   "label": true,
-  "country": "Japan"
+  "country": "Japan",
+  "iso": "jp"
  },
  {
   "name": "Kuala Lumpur",
@@ -81,7 +89,8 @@
   "years": "2022",
   "what": "IGARSS",
   "label": true,
-  "country": "Malaysia"
+  "country": "Malaysia",
+  "iso": "my"
  },
  {
   "name": "Cape Town",
@@ -91,7 +100,8 @@
   "years": "2023",
   "what": "International Cartographic Conference",
   "label": true,
-  "country": "South Africa"
+  "country": "South Africa",
+  "iso": "za"
  },
  {
   "name": "Cairo",
@@ -101,7 +111,8 @@
   "years": "2023",
   "what": "ISPRS Geospatial Week",
   "label": true,
-  "country": "Egypt"
+  "country": "Egypt",
+  "iso": "eg"
  },
  {
   "name": "Chongqing",
@@ -112,7 +123,8 @@
   "what": "Invited talk, Chongqing University",
   "label": true,
   "anchor": "end",
-  "country": "China"
+  "country": "China",
+  "iso": "cn"
  },
  {
   "name": "Hamburg",
@@ -121,7 +133,8 @@
   "kind": "talk",
   "years": "2023",
   "what": "SIGSPATIAL Cup (GISCUP), travel grant",
-  "country": "Germany"
+  "country": "Germany",
+  "iso": "de"
  },
  {
   "name": "Heraklion",
@@ -130,7 +143,8 @@
   "kind": "coauthor",
   "years": "2023",
   "what": "JURSE, presented by Qingyu Li",
-  "country": "Greece"
+  "country": "Greece",
+  "iso": "gr"
  },
  {
   "name": "Pasadena",
@@ -139,7 +153,8 @@
   "kind": "coauthor",
   "years": "2023",
   "what": "IGARSS, presented by Conrad M. Albrecht",
-  "country": "United States"
+  "country": "United States",
+  "iso": "us"
  },
  {
   "name": "Potsdam",
@@ -148,7 +163,8 @@
   "kind": "visit",
   "years": "2024",
   "what": "Research stay, GFZ",
-  "country": "Germany"
+  "country": "Germany",
+  "iso": "de"
  },
  {
   "name": "Vienna",
@@ -157,7 +173,8 @@
   "kind": "talk",
   "years": "2024–2026",
   "what": "EuroCarto 2024, EGU 2025 and 2026",
-  "country": "Austria"
+  "country": "Austria",
+  "iso": "at"
  },
  {
   "name": "Athens",
@@ -166,7 +183,8 @@
   "kind": "coauthor",
   "years": "2024",
   "what": "IGARSS, presented by Yi Wang",
-  "country": "Greece"
+  "country": "Greece",
+  "iso": "gr"
  },
  {
   "name": "Brisbane",
@@ -176,7 +194,8 @@
   "years": "2025",
   "what": "Session, IGARSS 2025",
   "label": true,
-  "country": "Australia"
+  "country": "Australia",
+  "iso": "au"
  },
  {
   "name": "Nairobi",
@@ -186,7 +205,8 @@
   "years": "2025",
   "what": "Workshop, ISPRS–ISDE",
   "label": true,
-  "country": "Kenya"
+  "country": "Kenya",
+  "iso": "ke"
  },
  {
   "name": "Tokyo",
@@ -195,7 +215,8 @@
   "kind": "coauthor",
   "years": "2025",
   "what": "CAADRIA, presented by co-authors",
-  "country": "Japan"
+  "country": "Japan",
+  "iso": "jp"
  },
  {
   "name": "Goiânia",
@@ -205,7 +226,8 @@
   "years": "2026",
   "what": "Brazilian–German Frontiers of Science and Technology Symposium, Humboldt Foundation",
   "label": true,
-  "country": "Brazil"
+  "country": "Brazil",
+  "iso": "br"
  },
  {
   "name": "Washington, D.C.",
@@ -215,6 +237,7 @@
   "years": "2026",
   "what": "Talk, tutorial and two sessions, IGARSS 2026",
   "label": true,
-  "country": "United States"
+  "country": "United States",
+  "iso": "us"
  }
 ]
