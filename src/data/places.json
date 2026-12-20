@@ -124,6 +124,24 @@
   "country": "Germany"
  },
  {
+  "name": "Heraklion",
+  "lat": 35.34,
+  "lon": 25.13,
+  "kind": "coauthor",
+  "years": "2023",
+  "what": "JURSE, presented by Qingyu Li",
+  "country": "Greece"
+ },
+ {
+  "name": "Pasadena",
+  "lat": 34.15,
+  "lon": -118.14,
+  "kind": "coauthor",
+  "years": "2023",
+  "what": "IGARSS, presented by Conrad M. Albrecht",
+  "country": "United States"
+ },
+ {
   "name": "Potsdam",
   "lat": 52.39,
   "lon": 13.06,
@@ -140,6 +158,15 @@
   "years": "2024–2026",
   "what": "EuroCarto 2024, EGU 2025 and 2026",
   "country": "Austria"
+ },
+ {
+  "name": "Athens",
+  "lat": 37.98,
+  "lon": 23.73,
+  "kind": "coauthor",
+  "years": "2024",
+  "what": "IGARSS, presented by Yi Wang",
+  "country": "Greece"
  },
  {
   "name": "Brisbane",
@@ -160,6 +187,15 @@
   "what": "Workshop, ISPRS–ISDE",
   "label": true,
   "country": "Kenya"
+ },
+ {
+  "name": "Tokyo",
+  "lat": 35.68,
+  "lon": 139.69,
+  "kind": "coauthor",
+  "years": "2025",
+  "what": "CAADRIA, presented by co-authors",
+  "country": "Japan"
  },
  {
   "name": "Goiânia",

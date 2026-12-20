@@ -24,8 +24,9 @@ const pts = places.map((p) => ({ ...p, xy: projection([p.lon, p.lat])! }));
     ))}
     {pts.filter((p) => p.kind !== "home").map((p) => (
       <g transform={`translate(${p.xy[0]} ${p.xy[1]})`}>
-        <circle r="7" class={p.kind === "organized" ? "ring" : "halo"} />
-        <circle r="3.6" class="dot" />
+        {p.kind === "coauthor"
+          ? <circle r="3.6" class="co" />
+          : <><circle r="7" class={p.kind === "organized" ? "ring" : "halo"} /><circle r="3.6" class="dot" /></>}
         {p.label && <text x={(p as any).anchor === "end" ? -10 : 10} y="4" text-anchor={(p as any).anchor === "end" ? "end" : "start"}>{p.name}</text>}
       </g>
     ))}
@@ -40,6 +41,7 @@ const pts = places.map((p) => ({ ...p, xy: projection([p.lon, p.lat])! }));
   .dot { fill: var(--brick); }
   .halo { fill: rgb(176 80 58 / .25); }
   .ring { fill: none; stroke: var(--brick); stroke-width: 1.6; }
+  .co { fill: none; stroke: var(--amber); stroke-width: 1.6; }
   .home { fill: var(--deep); stroke: var(--paper); stroke-width: 2; }
   text { font-family: var(--serif); font-style: italic; font-size: 14px; fill: var(--ink); paint-order: stroke; stroke: var(--sand); stroke-width: 3px; stroke-linejoin: round; }
 </style>
