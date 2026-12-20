@@ -1,27 +1,60 @@
 ---
 // A slowly turning globe of the places where the work has been presented.
-// Drawn in the browser with d3-geo (orthographic projection); drag to turn it.
+// Drawn in the browser with d3-geo (orthographic projection). Drag to turn, click a flag for details.
 import places from "../data/places.json";
-const data = JSON.stringify(places.map((p) => ({ n: p.name, lon: p.lon, lat: p.lat, k: p.kind, y: p.years, w: p.what })));
+import { getLog, withBase } from "../lib";
+
+const log = await getLog();
+const fmt = (d: Date) => d.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+const data = places.map((p) => {
+  const first = p.name.split(",")[0];
+  const entries = log
+    .filter((e) => (e.data.place ?? "").startsWith(first))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .map((e) => ({ t: e.data.title, d: fmt(e.data.date), u: withBase(`/log/${e.id}/`) }));
+  return { n: p.name, c: p.country, lon: p.lon, lat: p.lat, k: p.kind, y: p.years, w: p.what ?? "", e: entries };
+});
 ---
-<figure class="globe" data-places={data}>
-  <svg viewBox="0 0 600 600" role="img" aria-label="A globe marking the cities where I have presented, organized sessions, or where co-authors presented our work. Drag to turn it.">
-    <defs>
-      <radialGradient id="g-shade" cx="38%" cy="32%" r="75%">
-        <stop offset="0%" stop-color="#fff" stop-opacity=".16" />
-        <stop offset="70%" stop-color="#fff" stop-opacity="0" />
-        <stop offset="100%" stop-color="#000" stop-opacity=".22" />
-      </radialGradient>
-    </defs>
-    <path class="sea" />
-    <path class="grat" />
-    <path class="land" />
-    <g class="pts"></g>
-    <circle class="shade" cx="300" cy="300" r="288" fill="url(#g-shade)" />
-  </svg>
+<figure class="globe" data-places={JSON.stringify(data)}>
+  <div class="stage">
+    <svg viewBox="0 0 600 600" role="img" aria-label="A globe with a flag at each city where I have presented, organized sessions, or where co-authors presented our work. Drag to turn it and select a flag for details.">
+      <defs>
+        <radialGradient id="g-sea" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#eef6f8" />
+          <stop offset="65%" stop-color="#d6e7ec" />
+          <stop offset="100%" stop-color="#bcd4dc" />
+        </radialGradient>
+        <radialGradient id="g-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="88%" stop-color="#d5e4ea" stop-opacity=".9" />
+          <stop offset="100%" stop-color="#d5e4ea" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="g-lens"><circle cx="300" cy="300" r="281" /></clipPath>
+      </defs>
+      <circle class="glow" cx="300" cy="300" r="300" fill="url(#g-glow)" />
+      <g class="world">
+        <path class="sea" fill="url(#g-sea)" />
+        <path class="grat" />
+        <path class="land" />
+        <g class="pts"></g>
+        <g class="labels" aria-hidden="true"></g>
+      </g>
+      <circle class="rim" cx="300" cy="300" r="281" />
+    </svg>
+    <div class="zoom">
+      <button type="button" class="zin" aria-label="Zoom in">+</button>
+      <button type="button" class="zout" aria-label="Zoom out">−</button>
+    </div>
+  </div>
   <figcaption>
-    <p class="hint" aria-live="polite">Drag to turn the globe. Point at a dot to see the place.</p>
-    <p class="key"><span><i class="k-dot"></i>presented</span><span><i class="k-ring"></i>organized</span><span><i class="k-co"></i>presented by co-authors</span><span><i class="k-home"></i>Munich, home base</span></p>
+    <div class="panel" aria-live="polite">
+      <p class="empty">Drag to turn the globe. Select a flag to see what happened there.</p>
+    </div>
+    <p class="key">
+      <span><svg viewBox="-2 -24 22 26"><line x1="0" y1="0" x2="0" y2="-22" class="pole" /><path class="f-talk" d="M0,-22 C6,-24 10,-19 16,-21 L16,-13 C10,-11 6,-16 0,-14 Z" /></svg>I presented</span>
+      <span><svg viewBox="-2 -24 22 26"><line x1="0" y1="0" x2="0" y2="-22" class="pole" /><path class="f-org" d="M0,-22 L17,-17.5 L0,-13 Z" /></svg>I organized</span>
+      <span><svg viewBox="-2 -24 22 26"><line x1="0" y1="0" x2="0" y2="-22" class="pole" /><path class="f-co" d="M0,-22 C5,-23.5 8,-19.5 13,-21 L13,-14.5 C8,-13 5,-17 0,-15.5 Z" /></svg>co-authors presented</span>
+      <span><svg viewBox="-9 -16 18 18"><path class="f-home" d="M-6,0 L-6,-8 L0,-13.5 L6,-8 L6,0 Z" /><rect x="-1.6" y="-4.5" width="3.2" height="4.5" class="door" /></svg>Munich, home</span>
+    </p>
   </figcaption>
 </figure>
 
@@ -30,8 +63,20 @@ const data = JSON.stringify(places.map((p) => ({ n: p.name, lon: p.lon, lat: p.l
   import { feature } from "topojson-client";
   import land110 from "world-atlas/land-110m.json";
 
-  type P = { n: string; lon: number; lat: number; k: string; y: string; w?: string };
+  type E = { t: string; d: string; u: string };
+  type P = { n: string; c: string; lon: number; lat: number; k: string; y: string; w: string; e: E[] };
   const NS = "http://www.w3.org/2000/svg";
+  const SHAPES: Record<string, string> = {
+    talk: "M0,-22 C6,-24 10,-19 16,-21 L16,-13 C10,-11 6,-16 0,-14 Z",
+    organized: "M0,-22 L17,-17.5 L0,-13 Z",
+    coauthor: "M0,-22 C5,-23.5 8,-19.5 13,-21 L13,-14.5 C8,-13 5,-17 0,-15.5 Z",
+  };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const mk = (tag: string, attrs: Record<string, string>) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  };
 
   for (const fig of document.querySelectorAll<HTMLElement>("figure.globe")) {
     const places: P[] = JSON.parse(fig.dataset.places || "[]");
@@ -39,75 +84,153 @@ const data = JSON.stringify(places.map((p) => ({ n: p.name, lon: p.lon, lat: p.l
     const sea = svg.querySelector<SVGPathElement>(".sea")!;
     const grat = svg.querySelector<SVGPathElement>(".grat")!;
     const landEl = svg.querySelector<SVGPathElement>(".land")!;
-    const g = svg.querySelector<SVGGElement>(".pts")!;
-    const hint = fig.querySelector<HTMLElement>(".hint")!;
+    const gPts = svg.querySelector<SVGGElement>(".pts")!;
+    const gLab = svg.querySelector<SVGGElement>(".labels")!;
+    const panel = fig.querySelector<HTMLElement>(".panel")!;
     const land = feature(land110 as any, (land110 as any).objects.land) as any;
     const graticule = geoGraticule10();
 
-    const proj = geoOrthographic().scale(288).translate([300, 300]).clipAngle(90).precision(0.6);
+    const R0 = 280;
+    let scale = R0;
+    const proj = geoOrthographic().translate([300, 300]).clipAngle(90).precision(0.6);
     const path = geoPath(proj);
-    let rot: [number, number] = [-11.6, -30]; // start over Europe, Munich near the centre
+    let rot: [number, number] = [-11.6, -32];
+    let selected = -1;
 
-    // one SVG group per place, reused every frame
-    const marks = places.map((p) => {
-      const el = document.createElementNS(NS, "g");
-      el.setAttribute("class", `m ${p.k}`);
+    const marks = places.map((p, i) => {
+      const el = mk("g", { class: `m ${p.k}`, tabindex: "0", role: "button", "aria-label": `${p.n}, ${p.y}` });
+      const inner = mk("g", { class: "inner" });
+      inner.appendChild(mk("ellipse", { class: "shadow", cx: "0", cy: "0", rx: "4", ry: "1.5" }));
       if (p.k === "home") {
-        const r = document.createElementNS(NS, "rect");
-        r.setAttribute("x", "-5"); r.setAttribute("y", "-5"); r.setAttribute("width", "10"); r.setAttribute("height", "10");
-        el.appendChild(r);
+        inner.appendChild(mk("path", { class: "f-home", d: "M-6,0 L-6,-8 L0,-13.5 L6,-8 L6,0 Z" }));
+        inner.appendChild(mk("rect", { class: "door", x: "-1.6", y: "-4.5", width: "3.2", height: "4.5" }));
       } else {
-        if (p.k !== "coauthor") { const h = document.createElementNS(NS, "circle"); h.setAttribute("r", "9"); h.setAttribute("class", p.k === "organized" ? "ring" : "halo"); el.appendChild(h); }
-        const c = document.createElementNS(NS, "circle"); c.setAttribute("r", p.k === "coauthor" ? "4.5" : "4.6"); c.setAttribute("class", p.k === "coauthor" ? "co" : "dot"); el.appendChild(c);
+        inner.appendChild(mk("line", { class: "pole", x1: "0", y1: "0", x2: "0", y2: "-22" }));
+        const f = mk("path", { class: `flag f-${p.k === "talk" ? "talk" : p.k === "organized" ? "org" : "co"}`, d: SHAPES[p.k] ?? SHAPES.talk });
+        (f as SVGElement).style.animationDelay = `${(-i * 0.37).toFixed(2)}s`;
+        inner.appendChild(f);
+        inner.appendChild(mk("circle", { class: "knob", cx: "0", cy: "-22.5", r: "1.4" }));
       }
-      const t = document.createElementNS(NS, "title");
-      t.textContent = `${p.n}, ${p.y}${p.w ? ` · ${p.w}` : ""}`;
-      el.appendChild(t);
-      el.addEventListener("pointerenter", () => { hint.textContent = t.textContent!; });
-      g.appendChild(el);
-      return { p, el };
+      inner.appendChild(mk("rect", { class: "hit", x: "-8", y: "-26", width: "28", height: "30" }));
+      el.appendChild(inner);
+      gPts.appendChild(el);
+      const lab = mk("text", { class: "lab" });
+      lab.textContent = p.n;
+      gLab.appendChild(lab);
+      el.addEventListener("keydown", (ev) => { if ((ev as KeyboardEvent).key === "Enter" || (ev as KeyboardEvent).key === " ") { ev.preventDefault(); select(i); } });
+      return { p, el, lab, x: 0, y: 0, vis: false };
     });
 
     function draw() {
-      proj.rotate(rot);
+      proj.rotate(rot).scale(scale);
       sea.setAttribute("d", path({ type: "Sphere" } as any) ?? "");
       grat.setAttribute("d", path(graticule) ?? "");
       landEl.setAttribute("d", path(land) ?? "");
       const centre: [number, number] = [-rot[0], -rot[1]];
-      for (const { p, el } of marks) {
-        const visible = geoDistance([p.lon, p.lat], centre) < Math.PI / 2 - 0.02;
-        if (!visible) { el.setAttribute("display", "none"); continue; }
-        const [x, y] = proj([p.lon, p.lat])!;
-        el.removeAttribute("display");
-        el.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      const shown: Array<[number, number, number, number]> = [];
+      for (const m of marks) {
+        const d = geoDistance([m.p.lon, m.p.lat], centre);
+        const [x, y] = proj([m.p.lon, m.p.lat]) ?? [0, 0];
+        m.x = x; m.y = y;
+        m.vis = d < Math.PI / 2 - 0.03 && x > -20 && x < 620 && y > -20 && y < 620;
+        if (!m.vis) { m.el.setAttribute("display", "none"); m.lab.setAttribute("display", "none"); continue; }
+        m.el.removeAttribute("display");
+        const s = 0.55 + 0.45 * Math.cos(d); // shrink towards the edge of the globe
+        m.el.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(s * (m === marks[selected] ? 1.35 : 1)).toFixed(3)})`);
+      }
+      // draw back to front so flags lower on screen sit in front
+      const order = marks.map((m, i) => i).filter((i) => marks[i].vis).sort((a, b) => marks[a].y - marks[b].y);
+      for (const i of order) gPts.appendChild(marks[i].el);
+      // labels: the selected place first, then home, then talks; skip any that would overlap
+      const prio = (m: (typeof marks)[number]) => (m === marks[selected] ? 0 : m.p.k === "home" ? 1 : m.p.k === "talk" ? 2 : m.p.k === "organized" ? 3 : 4);
+      const byPrio = [...marks].filter((m) => m.vis).sort((a, b) => prio(a) - prio(b));
+      for (const m of marks) if (!m.vis) m.lab.setAttribute("display", "none");
+      for (const m of byPrio) {
+        const w = m.p.n.length * 6.4 + 4, h = 13;
+        const lx = m.x + (m.p.k === "home" ? 9 : 19), ly = m.y - (m.p.k === "home" ? 5 : 14);
+        const box: [number, number, number, number] = [lx, ly - h + 3, lx + w, ly + 3];
+        const clash = shown.some((b) => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]));
+        if (clash && m !== marks[selected]) { m.lab.setAttribute("display", "none"); continue; }
+        shown.push(box);
+        m.lab.removeAttribute("display");
+        m.lab.setAttribute("x", lx.toFixed(1));
+        m.lab.setAttribute("y", ly.toFixed(1));
+        m.lab.classList.toggle("sel", m === marks[selected]);
       }
     }
 
-    // gentle auto-rotation, paused while dragging and for a moment after
+    function render(i: number) {
+      const p = places[i];
+      const items = p.e.length
+        ? `<ul>${p.e.map((e) => `<li><span class="d">${esc(e.d)}</span><a href="${e.u}">${esc(e.t)}</a></li>`).join("")}</ul>`
+        : "";
+      const kind = p.k === "home" ? "Home base" : p.k === "organized" ? "I organized" : p.k === "coauthor" ? "Co-authors presented" : "I presented";
+      panel.innerHTML = `<p class="pk ${p.k}">${kind}</p><h3>${esc(p.n)}<span>, ${esc(p.c)}</span></h3><p class="pw">${esc(p.y)}${p.w ? ` · ${esc(p.w)}` : ""}</p>${items}<button type="button" class="close" aria-label="Close">×</button>`;
+      panel.querySelector(".close")!.addEventListener("click", () => { selected = -1; panel.innerHTML = '<p class="empty">Drag to turn the globe. Select a flag to see what happened there.</p>'; draw(); });
+    }
+
+    let anim: number | null = null;
+    function select(i: number) {
+      selected = i;
+      render(i);
+      const p = places[i];
+      const from = [...rot] as [number, number];
+      let to: [number, number] = [-p.lon, Math.max(-60, Math.min(60, -p.lat))];
+      let dl = to[0] - from[0];
+      dl = ((dl + 540) % 360) - 180; // shortest way round
+      const t0 = performance.now();
+      if (anim) cancelAnimationFrame(anim);
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / 750), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        rot = [from[0] + dl * e, from[1] + (to[1] - from[1]) * e];
+        draw();
+        if (t < 1) anim = requestAnimationFrame(step); else anim = null;
+      };
+      anim = requestAnimationFrame(step);
+    }
+
+    // gentle auto-rotation; stops while dragging, while a place is open, and when off screen
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) fig.classList.add("still");
     let dragging = false, last = performance.now(), resumeAt = 0, inView = true;
     function tick(now: number) {
       const dt = Math.min(64, now - last); last = now;
-      if (!reduce && !dragging && now > resumeAt && inView) { rot = [rot[0] + dt * 0.006, rot[1]]; draw(); }
+      if (!reduce && !dragging && selected < 0 && !anim && now > resumeAt && inView) { rot = [rot[0] + dt * 0.005, rot[1]]; draw(); }
       requestAnimationFrame(tick);
     }
     new IntersectionObserver((e) => { inView = e[0].isIntersecting; }).observe(svg);
 
-    let start: { x: number; y: number; r: [number, number] } | null = null;
+    let start: { x: number; y: number; r: [number, number]; hit: number } | null = null;
     svg.addEventListener("pointerdown", (e) => {
+      const g = (e.target as Element).closest(".m");
+      const hit = g ? marks.findIndex((m) => m.el === g) : -1;
       dragging = true; svg.setPointerCapture(e.pointerId);
-      start = { x: e.clientX, y: e.clientY, r: [...rot] as [number, number] };
+      start = { x: e.clientX, y: e.clientY, r: [...rot] as [number, number], hit };
       fig.classList.add("grabbing");
     });
     svg.addEventListener("pointermove", (e) => {
       if (!dragging || !start) return;
-      const k = 180 / (svg.getBoundingClientRect().width * 0.9);
+      const k = 180 / (svg.getBoundingClientRect().width * 0.9) * (R0 / scale);
       rot = [start.r[0] + (e.clientX - start.x) * k, Math.max(-75, Math.min(75, start.r[1] - (e.clientY - start.y) * k))];
       draw();
     });
-    const end = () => { dragging = false; start = null; resumeAt = performance.now() + 2500; fig.classList.remove("grabbing"); };
+    const end = (e: PointerEvent) => {
+      if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 5 && start.hit >= 0) select(start.hit);
+      dragging = false; start = null; resumeAt = performance.now() + 2500; fig.classList.remove("grabbing");
+    };
     svg.addEventListener("pointerup", end);
     svg.addEventListener("pointercancel", end);
+
+    const world = svg.querySelector<SVGGElement>(".world")!;
+    const zoomTo = (s: number) => {
+      scale = Math.max(R0, Math.min(R0 * 4, s));
+      const z = scale > R0;
+      fig.classList.toggle("zoomed", z);
+      if (z) world.setAttribute("clip-path", "url(#g-lens)"); else world.removeAttribute("clip-path");
+      draw();
+    };
+    fig.querySelector(".zin")!.addEventListener("click", () => zoomTo(scale * 1.6));
+    fig.querySelector(".zout")!.addEventListener("click", () => zoomTo(scale / 1.6));
 
     draw();
     requestAnimationFrame(tick);
@@ -116,25 +239,59 @@ const data = JSON.stringify(places.map((p) => ({ n: p.name, lon: p.lon, lat: p.l
 
 <style>
   .globe { margin: 0; }
-  svg { display: block; width: 100%; height: auto; max-width: 34rem; margin: 0 auto; cursor: grab; touch-action: none; user-select: none; }
-  .globe.grabbing svg { cursor: grabbing; }
-  .sea { fill: var(--deep); }
-  .grat { fill: none; stroke: #fff; stroke-opacity: .09; stroke-width: .7; }
-  .land { fill: var(--sand); stroke: #c9b48a; stroke-width: .5; }
-  .shade { pointer-events: none; }
-  .pts :global(.halo) { fill: var(--brick); fill-opacity: .25; }
-  .pts :global(.ring) { fill: none; stroke: var(--brick); stroke-width: 1.8; }
-  .pts :global(.dot) { fill: var(--brick); stroke: #fff; stroke-width: 1.2; }
-  .pts :global(.co) { fill: rgb(23 58 77 / .35); stroke: var(--amber); stroke-width: 2; }
-  .pts :global(rect) { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
-  .pts :global(.m) { cursor: pointer; }
-  figcaption { max-width: 34rem; margin: .8rem auto 0; }
-  .hint { margin: 0 0 .5rem; font-size: .9rem; color: var(--slate); min-height: 1.4em; text-align: center; }
-  .key { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1rem; margin: 0; font-size: .82rem; color: var(--slate); }
-  .key span { white-space: nowrap; display: inline-flex; align-items: center; gap: .4rem; }
-  .key i { display: inline-block; width: 10px; height: 10px; }
-  .k-dot { background: var(--brick); border-radius: 50%; }
-  .k-ring { border: 2px solid var(--brick); border-radius: 50%; }
-  .k-co { border: 2px solid var(--amber); border-radius: 50%; }
-  .k-home { background: var(--paper); border: 1.5px solid var(--ink); }
+  .stage { position: relative; max-width: 34rem; margin: 0 auto; }
+  .stage > svg { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; user-select: none; overflow: visible; }
+  .globe.grabbing .stage > svg { cursor: grabbing; }
+  .sea { stroke: #a9c3cc; stroke-width: 1; }
+  .rim { fill: none; stroke: #a9c3cc; stroke-width: 1; opacity: 0; pointer-events: none; }
+  .globe.zoomed .rim { opacity: 1; }
+  .grat { fill: none; stroke: #8fb0bc; stroke-opacity: .28; stroke-width: .6; }
+  .land { fill: #fdfaf3; stroke: #c7b893; stroke-width: .6; stroke-linejoin: round; }
+
+  .pts :global(.m) { cursor: pointer; outline: none; }
+  .pts :global(.m:focus-visible .inner) { filter: drop-shadow(0 0 3px var(--water)); }
+  .pts :global(.inner) { transition: transform .2s ease; }
+  .pts :global(.m:hover .inner) { transform: translateY(-2px) scale(1.15); }
+  .pts :global(.shadow) { fill: var(--ink); opacity: .22; }
+  .pts :global(.pole), .key :global(.pole) { stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; }
+  .pts :global(.knob) { fill: var(--ink); }
+  .pts :global(.hit) { fill: transparent; }
+  :global(.f-talk) { fill: var(--brick); }
+  :global(.f-org) { fill: var(--water); }
+  :global(.f-co) { fill: var(--amber-tint); stroke: var(--amber); stroke-width: 1.2; }
+  :global(.f-home) { fill: var(--brick-tint); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+  :global(.door) { fill: var(--ink); }
+  .pts :global(.flag) { transform-box: fill-box; transform-origin: 0% 50%; animation: wave 2.6s ease-in-out infinite alternate; }
+  .globe.still .pts :global(.flag) { animation: none; }
+  @keyframes wave {
+    0% { transform: skewY(-5deg) scaleX(.94); }
+    100% { transform: skewY(5deg) scaleX(1.04); }
+  }
+  @media (prefers-reduced-motion: reduce) { .pts :global(.flag) { animation: none; } }
+
+  .labels :global(.lab) { font-family: var(--sans); font-size: 11px; fill: var(--ink); paint-order: stroke; stroke: #f6f9f8; stroke-width: 3.2px; stroke-linejoin: round; pointer-events: none; }
+  .labels :global(.lab.sel) { font-weight: 600; font-size: 12.5px; }
+
+  .zoom { position: absolute; right: 0; bottom: 1.5rem; display: flex; flex-direction: column; gap: .3rem; }
+  .zoom button { width: 2rem; height: 2rem; border: 1px solid var(--rule); background: rgb(255 255 255 / .85); color: var(--ink); font: 500 1.1rem/1 var(--sans); cursor: pointer; border-radius: 50%; }
+  .zoom button:hover { background: #fff; border-color: var(--slate); }
+
+  figcaption { max-width: 34rem; margin: .6rem auto 0; }
+  .panel { position: relative; min-height: 5.5rem; padding: .9rem 1.1rem; background: #fff; border: 1px solid var(--rule); border-left: 3px solid var(--rule); }
+  .panel :global(.empty) { margin: .8rem 0; font-size: .92rem; color: var(--slate); text-align: center; }
+  .panel :global(.pk) { margin: 0; font-size: .78rem; letter-spacing: .02em; color: var(--slate); }
+  .panel :global(.pk.talk) { color: var(--brick); }
+  .panel :global(.pk.organized) { color: var(--water); }
+  .panel :global(.pk.coauthor) { color: var(--amber); }
+  .panel :global(h3) { margin: .15rem 0 0; font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+  .panel :global(h3 span) { font-size: 1rem; color: var(--slate); font-weight: 400; }
+  .panel :global(.pw) { margin: .25rem 0 0; font-size: .92rem; color: var(--slate); }
+  .panel :global(ul) { list-style: none; margin: .7rem 0 0; padding: .6rem 0 0; border-top: 1px solid var(--rule); }
+  .panel :global(li) { display: grid; grid-template-columns: 4.6rem 1fr; gap: .6rem; padding: .2rem 0; font-size: .92rem; }
+  .panel :global(li .d) { color: var(--slate); font-style: italic; }
+  .panel :global(.close) { position: absolute; top: .4rem; right: .5rem; border: 0; background: none; font-size: 1.3rem; line-height: 1; color: var(--slate); cursor: pointer; }
+
+  .key { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.1rem; margin: .8rem 0 0; font-size: .82rem; color: var(--slate); }
+  .key span { white-space: nowrap; display: inline-flex; align-items: center; gap: .35rem; }
+  .key svg { width: 18px; height: 20px; overflow: visible; }
 </style>
