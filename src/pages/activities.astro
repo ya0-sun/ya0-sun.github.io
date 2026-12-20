@@ -14,6 +14,7 @@ const years = [...new Set(a.organized.map((o) => o.year))];
 
     <figure class="mapbox"><WorldMap /><figcaption class="meta">Conferences, workshops and research visits since 2016. The square marks Munich, where I have been based since 2013.</figcaption></figure>
 
+    <div class="cols">
     <section>
       <h2 class="section-title">Roles</h2>
       <ul class="ruled">
@@ -27,7 +28,7 @@ const years = [...new Set(a.organized.map((o) => o.year))];
     </section>
 
     <section>
-      <h2 class="section-title">Sessions, workshops, tutorials and symposia</h2>
+      <h2 class="section-title">Organized</h2>
       {years.map((y) => (
         <div class="yblock">
           <p class="y">{y}</p>
@@ -55,6 +56,7 @@ const years = [...new Set(a.organized.map((o) => o.year))];
         ))}
       </ul>
     </section>
+    </div>
 
     <section class="prose">
       <h2 class="section-title">Reviewing</h2>
@@ -65,9 +67,15 @@ const years = [...new Set(a.organized.map((o) => o.year))];
 <style>
   .mapbox { margin: 0 0 4.5rem; }
   .mapbox figcaption { margin-top: .6rem; }
-  .yblock { display: grid; gap: .5rem 2rem; margin-bottom: 2.5rem; }
-  @media (min-width: 900px) { .yblock { grid-template-columns: 7.5rem 1fr; } }
-  .y { font-size: var(--step-1); color: var(--relief); margin: 0; padding-top: .9rem; }
-  .t { margin: 0 0 .25rem; }
-  .h { font-size: 1.15rem; }
+  .cols { display: grid; gap: 3.5rem; align-items: start; }
+  @media (min-width: 1000px) { .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; } }
+  .cols > section { margin: 0; padding: 0; }
+  .cols :global(.section-title) { margin-top: 0; }
+  .cols .row { grid-template-columns: 1fr; }
+  .cols .row h3, .cols .h { font-size: 1.05rem; line-height: 1.35; }
+  .cols .row p { font-size: .95rem; }
+  .cols .row .when { font-size: .92rem; }
+  .yblock { margin-bottom: 1.6rem; }
+  .y { font-size: 1.15rem; color: var(--relief); margin: 0 0 .2rem; }
+  .t { margin: 0 0 .2rem; font-size: .88rem; }
 </style>
