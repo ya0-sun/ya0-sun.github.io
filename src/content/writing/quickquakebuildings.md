@@ -1,11 +1,13 @@
 ---
 title: "Seeing collapsed buildings through the clouds"
 kind: explainer
-date: 2024-06-10
+date: 2026-12-20
 line: risk
 dek: "Why we paired radar and optical images from the 2023 Türkiye–Syria earthquakes into one open dataset, and what it lets others test."
 paper: { label: "Sun, Wang and Eineder, IEEE GRSL 2024", href: "https://ieeexplore.ieee.org/document/10542156" }
-draft: true
+cover: ../../assets/projects/quickquake-patches.jpg
+coverAlt: "Image patches of the same buildings after the earthquake: SAR on top, optical below"
+coverCaption: "The same buildings in SAR (top) and optical (bottom) imagery, from the dataset."
 ---
 
 On 6 February 2023, two earthquakes struck southern Türkiye and northern Syria. In the days after, one question mattered more than any other for responders: which buildings have collapsed, and where?
@@ -28,12 +30,14 @@ That gives more than four thousand buildings, each labelled damaged or intact. D
 
 Baselines for three settings: SAR and optical together, SAR alone, and optical alone. The point is not one winning number, but a fair way to measure what radar adds when optical images are late or cloudy.
 
+## What we found
+
+Averaged over five folds, the best model reaches an F1 score of **0.28 with SAR alone**, **0.61 with optical alone** and **0.67 with both**. SAR on its own is hard, which is exactly why the dataset is useful: it measures how far radar-only methods still have to go, and shows that radar adds to optical even when both are available.
+
 ## Why it matters
 
-In the first hours after an earthquake, the first usable image is often a radar image. Methods that work on SAR alone can shorten the time between the event and the first damage map.
+When clouds or darkness block optical satellites, a radar image may be the only one available. Methods that work on SAR alone can shorten the time between the event and the first damage map.
 
 ## Try it yourself
 
 Code and data are on [GitHub](https://github.com/ya0-sun/PostEQ-SARopt-BuildingDamage). The code is MIT-licensed; the imagery is CC BY 4.0 and the labels ODbL.
-
-<!-- DRAFT: add one figure (SAR next to optical for the same street) and the headline baseline numbers from the paper's table. -->

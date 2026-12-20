@@ -1,14 +1,13 @@
 ---
 title: "What twenty years of OpenStreetMap research tell us"
 kind: explainer
-date: 2026-01-15
+date: 2026-12-20
 line: street
 dek: "A plain-language walk through our IJGIS paper: who studies OpenStreetMap, what they study, and where the field could go next."
 paper: { label: "Sun et al., IJGIS 2026", href: "https://doi.org/10.1080/13658816.2026.2613347" }
 cover: ../../assets/writing/osm-keyword-network.jpg
 coverAlt: "A network of research keywords in six coloured clusters, with information, VGI, remote sensing and model as the largest nodes"
 coverCaption: "414 keywords from OSM research, in six clusters: geo-information (red), remote sensing (green), urban planning (blue), navigation and transportation (yellow), risk and vulnerability (purple) and geospatial modelling (cyan)."
-draft: true
 ---
 
 OpenStreetMap started in 2004 as a map that anyone could edit. Twenty years later it is infrastructure: humanitarian responders, routing services and researchers all rely on it. Research about OpenStreetMap has grown alongside it, and we wanted to step back and look at that research as a whole.
@@ -28,8 +27,8 @@ We looked at who publishes and where, how collaboration networks formed, and how
 
 ## What we found
 
-- **Six pillars.** OSM research falls into six clusters: geo-information and data quality, remote sensing, urban planning, navigation and transportation, risk and vulnerability, and geospatial (3D) modelling.
-- **The practitioners are ahead.** Topics typically appear in State of the Map talks about 2.8 years before they show up in peer-reviewed papers. The community finds the trend; academia formalizes it later.
+- **Six pillars.** OSM research falls into six clusters: geo-information and data quality, remote sensing, urban planning, navigation and transportation, risk and vulnerability, and geospatial modelling.
+- **The practitioners are ahead.** On average, a topic appears in State of the Map talks 2.8 years before it shows up in peer-reviewed papers. The community finds the trend; academia formalizes it later.
 - **The field is shifting.** From manually drawn geometry, to AI-assisted mapping, to mappers as curators of knowledge that machines cannot capture.
 
 ## Why it matters
@@ -39,5 +38,3 @@ A map that millions of people edit is also a dataset that thousands of researche
 ## Try it yourself
 
 All data and code are open on [GitHub](https://github.com/ya0-sun/OSMbib), so the analysis can be reproduced and extended.
-
-<!-- DRAFT: check the findings against the final paper before publishing. -->
