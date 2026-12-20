@@ -1,7 +1,7 @@
 // Everything that describes you in one place. Edit here; every page reads from it.
 export const site = {
   name: "Yao Sun",
-  title: "Dr.-Ing. Yao Sun",
+  title: "Dr. Yao Sun",
   url: "https://ya0-sun.github.io",
   // DRAFT top line — replace once you have chosen yours.
   topLine: "Reading cities from space, for faster and fairer disaster response.",

@@ -72,3 +72,19 @@ npm run build      # 生成 dist/
 | 世界地图（报告和组织过的城市） | `src/data/places.json` | 加一行：城市、经纬度、年份、做了什么；`label: true` 显示地名 |
 | 报告的幻灯片 | PDF 放进 `public/slides/`，在 `src/data/activities.json` 对应报告里写 `"slides": "/slides/文件名.pdf"` | 报告下面会出现 “Slides (PDF)” 链接 |
 | 项目草稿 | 项目 md 里也可以写 `draft: true` | 和动态一样，正式网站不显示 |
+
+## 以后怎么更新（2026-12-20 起）
+
+网站源码在 GitHub 仓库 `ya0-sun/ya0-sun.github.io` 的 `master` 分支。只要有新的提交推到 `master`，GitHub Actions 就会自动构建并发布，两分钟左右生效。
+
+**方式一（推荐）：连接 GitHub，让 Claude 直接推。** 在 https://claude.ai/customize/connectors/integration-github 连接一次，只授权这个仓库。以后每周五说一句「更新网站」，Claude 改好、检查完就直接推送。
+
+**方式二：不连接，用更新包。** Claude 把改动打成 `site-update.bundle` 放进「下载」文件夹，你在 PowerShell 里运行：
+
+```powershell
+cd $HOME\Downloads\ya0-site
+git pull $HOME\Downloads\site-update.bundle master
+git push https://github.com/ya0-sun/ya0-sun.github.io.git master
+```
+
+**方式三：自己在 GitHub 网页上改。** 适合加一条动态这种小改动：打开仓库里的 `src/content/log/`，点 Add file → Create new file，文件名写成 `2027-01-09-short-title.md`，内容照 `_template.md` 的格式填，最后点 Commit changes。注意：如果用了方式三，下次用方式二之前先告诉 Claude，以免两边对不上。

@@ -26,7 +26,7 @@ const updated = latest ? monthYear(latest.data.date) : String(new Date().getFull
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap bar">
-        <a class="brand" href={withBase("/")}>{site.name}</a>
+        <a class="brand" href={withBase("/")}>{site.title}</a>
         <nav aria-label="Main">
           <ul>
             {site.nav.map((n) => (
