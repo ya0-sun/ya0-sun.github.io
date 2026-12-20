@@ -33,9 +33,7 @@ const data = places.map((p) => {
     </div>
   </div>
   <figcaption>
-    <div class="panel" aria-live="polite">
-      <p class="empty">Drag to turn the globe. Select a flag to see what happened there.</p>
-    </div>
+    <div class="panel" aria-live="polite"></div>
     <p class="key">
       <span><i class="talk"></i>I presented</span>
       <span><i class="organized"></i>I organized</span>
@@ -174,7 +172,7 @@ const data = places.map((p) => {
       const p = places[i];
       const items = p.e.length ? `<ul>${p.e.map((e) => `<li><span class="d">${esc(e.d)}</span><a href="${e.u}">${esc(e.t)}</a></li>`).join("")}</ul>` : "";
       panel.innerHTML = `<p class="pk ${p.k}">${KIND[p.k] ?? ""}</p><h3><img src="${p.f}" alt="" width="22" height="22" />${esc(p.n)}<span>, ${esc(p.c)}</span></h3><p class="pw">${esc(p.y)}${p.w ? ` · ${esc(p.w)}` : ""}</p>${items}<button type="button" class="close" aria-label="Close">×</button>`;
-      panel.querySelector(".close")!.addEventListener("click", () => { selected = -1; panel.innerHTML = '<p class="empty">Drag to turn the globe. Select a flag to see what happened there.</p>'; draw(); });
+      panel.querySelector(".close")!.addEventListener("click", () => { selected = -1; panel.innerHTML = ""; draw(); });
     }
 
     let anim: number | null = null;
@@ -273,8 +271,8 @@ const data = places.map((p) => {
   .zoom button:hover { background: #fff; border-color: var(--slate); }
 
   figcaption { max-width: 34rem; margin: .6rem auto 0; }
-  .panel { position: relative; min-height: 5.5rem; padding: .9rem 1.1rem; background: #fff; border: 1px solid var(--rule); }
-  .panel :global(.empty) { margin: .8rem 0; font-size: .92rem; color: var(--slate); text-align: center; }
+  .panel:empty { display: none; }
+  .panel { position: relative; padding: .9rem 1.1rem; background: #fff; border: 1px solid var(--rule); }
   .panel :global(.pk) { margin: 0; font-size: .8rem; color: var(--slate); }
   .panel :global(.pk.talk) { color: var(--brick); }
   .panel :global(.pk.organized) { color: var(--water); }
