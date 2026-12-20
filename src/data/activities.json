@@ -22,6 +22,12 @@
    "until": "2026"
   },
   {
+   "role": "Scientific Committee",
+   "org": "Geo-information for Disaster Management (Gi4DM) 2024, Belém",
+   "since": "2024",
+   "until": "2024"
+  },
+  {
    "role": "Chapter Officer",
    "org": "YouthMappers at TU Munich",
    "since": "2023"
@@ -34,13 +40,6 @@
    "title": "Earth Observation and Trustworthy GeoAI for Hazard Prediction, Risk Assessment and Disaster Monitoring",
    "event": "EGU General Assembly 2027",
    "place": "Vienna"
-  },
-  {
-   "year": 2026,
-   "type": "Selected participant",
-   "title": "16th Brazilian–German Frontiers of Science and Technology Symposium (BRAGFOST): AI for Good",
-   "event": "Humboldt Foundation and CAPES",
-   "place": "Goiânia"
   },
   {
    "year": 2026,
@@ -90,13 +89,6 @@
    "title": "Datasets and Benchmarking for Rapid Disaster Response",
    "event": "IGARSS 2025",
    "place": "Brisbane"
-  },
-  {
-   "year": 2024,
-   "type": "Committee",
-   "title": "Scientific Committee",
-   "event": "Gi4DM 2024",
-   "place": "Belém"
   },
   {
    "year": 2024,

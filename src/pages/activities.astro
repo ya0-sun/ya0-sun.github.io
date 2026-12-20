@@ -3,7 +3,6 @@ import Base from "../layouts/Base.astro";
 import a from "../data/activities.json";
 import WorldMap from "../components/WorldMap.astro";
 import { withBase } from "../lib";
-const years = [...new Set(a.organized.map((o) => o.year))];
 ---
 <Base title="Activities" description="Roles in the scientific community, sessions and workshops organized, talks and reviewing.">
   <div class="wrap">
@@ -16,42 +15,40 @@ const years = [...new Set(a.organized.map((o) => o.year))];
 
     <div class="cols">
     <section>
-      <h2 class="section-title">Roles</h2>
+      <h2 class="section-title">Leadership</h2>
       <ul class="ruled">
         {a.roles.map((r) => (
-          <li class="row">
-            <span class="when">{r.until ? `${r.since}–${r.until}` : `Since ${r.since}`}</span>
-            <div><h3>{r.role}</h3><p>{r.org}</p></div>
+          <li class="item">
+            <p class="when">{r.until ? (r.until === r.since ? r.since : `${r.since}–${r.until}`) : `Since ${r.since}`}</p>
+            <h3>{r.role}</h3>
+            <p class="detail">{r.org}</p>
           </li>
         ))}
       </ul>
     </section>
 
     <section>
-      <h2 class="section-title">Organized</h2>
-      {years.map((y) => (
-        <div class="yblock">
-          <p class="y">{y}</p>
-          <ul class="ruled">
-            {a.organized.filter((o) => o.year === y).map((o) => (
-              <li><p class="meta t">{o.type}, {o.event}, {o.place}</p><h3 class="h">{o.title}</h3></li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <h2 class="section-title">Sessions and workshops</h2>
+      <ul class="ruled">
+        {a.organized.map((o) => (
+          <li class="item">
+            <p class="when">{o.year}</p>
+            <h3>{o.title}</h3>
+            <p class="detail">{o.type}, {o.event}, {o.place}</p>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section>
       <h2 class="section-title">Talks</h2>
       <ul class="ruled">
         {a.talks.map((t) => (
-          <li class="row">
-            <span class="when">{t.date.slice(0, 4)}</span>
-            <div>
-              <h3>{t.title}</h3>
-              <p>{t.kind === "Conference" ? "" : `${t.kind}, `}{t.where}</p>
-              {t.slides && <p class="meta"><a href={withBase(t.slides)}>{t.slidesLabel ?? "Slides (PDF)"}</a></p>}
-            </div>
+          <li class="item">
+            <p class="when">{t.date.slice(0, 4)}</p>
+            <h3>{t.title}</h3>
+            <p class="detail">{t.kind === "Conference" ? "" : `${t.kind}, `}{t.where}</p>
+            {t.slides && <p class="detail"><a href={withBase(t.slides)}>{t.slidesLabel ?? "Slides (PDF)"}</a></p>}
           </li>
         ))}
       </ul>
@@ -71,11 +68,8 @@ const years = [...new Set(a.organized.map((o) => o.year))];
   @media (min-width: 1000px) { .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; } }
   .cols > section { margin: 0; padding: 0; }
   .cols :global(.section-title) { margin-top: 0; }
-  .cols .row { grid-template-columns: 1fr; }
-  .cols .row h3, .cols .h { font-size: 1.05rem; line-height: 1.35; }
-  .cols .row p { font-size: .95rem; }
-  .cols .row .when { font-size: .92rem; }
-  .yblock { margin-bottom: 1.6rem; }
-  .y { font-size: 1.15rem; color: var(--relief); margin: 0 0 .2rem; }
-  .t { margin: 0 0 .2rem; font-size: .88rem; }
+  .item { padding: 1rem 0 1.1rem; }
+  .item .when { margin: 0 0 .3rem; font-style: italic; font-size: .92rem; color: var(--slate); }
+  .item h3 { margin: 0; font-size: 1.05rem; font-weight: 500; line-height: 1.35; }
+  .item .detail { margin: .35rem 0 0; font-size: .92rem; line-height: 1.45; color: var(--slate); }
 </style>
