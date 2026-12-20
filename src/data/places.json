@@ -5,7 +5,8 @@
   "lon": 11.58,
   "kind": "home",
   "years": "Since 2013",
-  "what": "TUM, then DLR in Oberpfaffenhofen"
+  "what": "TUM, then DLR in Oberpfaffenhofen",
+  "country": "Germany"
  },
  {
   "name": "Prague",
@@ -13,7 +14,8 @@
   "lon": 14.43,
   "kind": "talk",
   "years": "2016",
-  "what": "ISPRS Congress"
+  "what": "ISPRS Congress",
+  "country": "Czechia"
  },
  {
   "name": "Dubai",
@@ -22,7 +24,8 @@
   "kind": "talk",
   "years": "2017",
   "what": "JURSE",
-  "label": true
+  "label": true,
+  "country": "United Arab Emirates"
  },
  {
   "name": "Yokohama",
@@ -31,7 +34,8 @@
   "kind": "talk",
   "years": "2019",
   "what": "IGARSS",
-  "label": true
+  "label": true,
+  "country": "Japan"
  },
  {
   "name": "Kuala Lumpur",
@@ -40,7 +44,8 @@
   "kind": "talk",
   "years": "2022",
   "what": "IGARSS",
-  "label": true
+  "label": true,
+  "country": "Malaysia"
  },
  {
   "name": "Cape Town",
@@ -49,7 +54,8 @@
   "kind": "talk",
   "years": "2023",
   "what": "International Cartographic Conference",
-  "label": true
+  "label": true,
+  "country": "South Africa"
  },
  {
   "name": "Cairo",
@@ -58,7 +64,8 @@
   "kind": "talk",
   "years": "2023",
   "what": "ISPRS Geospatial Week",
-  "label": true
+  "label": true,
+  "country": "Egypt"
  },
  {
   "name": "Chongqing",
@@ -68,7 +75,8 @@
   "years": "2023",
   "what": "Invited talk, Chongqing University",
   "label": true,
-  "anchor": "end"
+  "anchor": "end",
+  "country": "China"
  },
  {
   "name": "Hamburg",
@@ -76,7 +84,8 @@
   "lon": 9.99,
   "kind": "talk",
   "years": "2023",
-  "what": "SIGSPATIAL Cup (GISCUP), travel grant"
+  "what": "SIGSPATIAL Cup (GISCUP), travel grant",
+  "country": "Germany"
  },
  {
   "name": "Potsdam",
@@ -84,7 +93,8 @@
   "lon": 13.06,
   "kind": "visit",
   "years": "2024",
-  "what": "Research stay, GFZ"
+  "what": "Research stay, GFZ",
+  "country": "Germany"
  },
  {
   "name": "Vienna",
@@ -92,7 +102,8 @@
   "lon": 16.37,
   "kind": "talk",
   "years": "2024–2026",
-  "what": "EuroCarto 2024, EGU 2025 and 2026"
+  "what": "EuroCarto 2024, EGU 2025 and 2026",
+  "country": "Austria"
  },
  {
   "name": "Brisbane",
@@ -101,7 +112,8 @@
   "kind": "organized",
   "years": "2025",
   "what": "Session, IGARSS 2025",
-  "label": true
+  "label": true,
+  "country": "Australia"
  },
  {
   "name": "Nairobi",
@@ -110,7 +122,8 @@
   "kind": "organized",
   "years": "2025",
   "what": "Workshop, ISPRS–ISDE",
-  "label": true
+  "label": true,
+  "country": "Kenya"
  },
  {
   "name": "Goiânia",
@@ -119,7 +132,8 @@
   "kind": "talk",
   "years": "2026",
   "what": "Brazilian–German Frontiers of Science and Technology Symposium, Humboldt Foundation",
-  "label": true
+  "label": true,
+  "country": "Brazil"
  },
  {
   "name": "Washington, D.C.",
@@ -128,6 +142,7 @@
   "kind": "talk",
   "years": "2026",
   "what": "Talk, tutorial and two sessions, IGARSS 2026",
-  "label": true
+  "label": true,
+  "country": "United States"
  }
 ]

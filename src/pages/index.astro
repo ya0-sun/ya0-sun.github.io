@@ -22,6 +22,7 @@ const keys = Object.keys(lines) as LineKey[];
 const legendImg: Record<LineKey, string> = { cities: "projects/tum2twin-campus.jpg", street: "projects/santiago-vlm.jpg", risk: "projects/quickquake-patches.jpg" };
 const firstYear = Math.min(...allLog.map((e) => e.data.date.getUTCFullYear()));
 const visited = places.filter((p) => p.kind !== "home");
+const countries = new Set(visited.map((p) => p.country)).size;
 ---
 <Base>
   <section class="hero">
@@ -96,7 +97,7 @@ const visited = places.filter((p) => p.kind !== "home");
     <div class="wrap band-inner">
       <div class="band-text">
         <h2 id="world-title">Where the work has travelled</h2>
-        <p>Based in Munich since 2013. Since my first conference talk in 2016, the work has been presented, discussed and argued over in {visited.length} cities on six continents.</p>
+        <p>Based in Munich since 2013. Since my first conference talk in 2016, the work has been presented, discussed and argued over in {countries} countries on six continents.</p>
         <ul class="places">
           {visited.slice().reverse().map((p) => <li><span class="yr">{p.years}</span> {p.name}<span class="what">{p.what}</span></li>)}
         </ul>
