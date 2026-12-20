@@ -4,9 +4,10 @@ export const site = {
   title: "Dr. Yao Sun",
   url: "https://ya0-sun.github.io",
   // DRAFT top line — replace once you have chosen yours.
-  topLine: "Reading cities from space, for faster and fairer disaster response.",
+  topLine: "From pixels to buildings.",
+  topSub: "Turning Earth observation into building-level knowledge for disaster management, before and after the event.",
   intro:
-    "I am a remote sensing scientist at the German Aerospace Center (DLR). I build AI that turns satellite and street-level imagery into knowledge about buildings, and I work on making that AI trustworthy enough to use when disasters strike.",
+    "I am a remote sensing scientist at the German Aerospace Center (DLR). I build AI that reads satellite and street-level imagery building by building, and I work on making that AI trustworthy enough to rely on in disaster risk management.",
   role: "Research Scientist, Earth Observation Center, German Aerospace Center (DLR)",
   location: { name: "Oberpfaffenhofen", lat: "48.08° N", lon: "11.28° E" },
   email: "yao.sun@dlr.de",
