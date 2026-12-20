@@ -12,10 +12,10 @@ export const site = {
   location: { name: "Oberpfaffenhofen", lat: "48.08° N", lon: "11.28° E" },
   email: "yao.sun@dlr.de",
   links: [
-    { label: "Google Scholar", href: "https://scholar.google.com/citations?user=VGHLoF0AAAAJ" },
-    { label: "ORCID", href: "https://orcid.org/0000-0003-2757-1527" },
-    { label: "GitHub", href: "https://github.com/ya0-sun" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/sun-yao" },
+    { label: "Google Scholar", icon: "scholar", href: "https://scholar.google.com/citations?user=VGHLoF0AAAAJ" },
+    { label: "ORCID", icon: "orcid", href: "https://orcid.org/0000-0003-2757-1527" },
+    { label: "GitHub", icon: "github", href: "https://github.com/ya0-sun" },
+    { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/sun-yao" },
   ],
   nav: [
     { label: "Research", href: "/research/" },

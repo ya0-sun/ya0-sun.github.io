@@ -1,4 +1,5 @@
 ---
+import icons from "../data/icons.json";
 import "../styles/global.css";
 import { site } from "../site.config";
 import { withBase, getLog, monthYear } from "../lib";
@@ -8,6 +9,11 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.title}`;
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
 const latest = (await getLog())[0];
 const updated = latest ? monthYear(latest.data.date) : String(new Date().getFullYear());
+const contact = [
+  { label: `Email ${site.email}`, icon: "email", href: `mailto:${site.email}` },
+  ...site.links.map((l) => ({ label: l.label, icon: (l as { icon?: string }).icon ?? "github", href: l.href })),
+  { label: "RSS feed", icon: "rss", href: withBase("/rss.xml") },
+] as { label: string; icon: keyof typeof icons; href: string }[];
 ---
 <!doctype html>
 <html lang="en">
@@ -25,13 +31,6 @@ const updated = latest ? monthYear(latest.data.date) : String(new Date().getFull
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
-      <div class="contact">
-        <ul class="wrap" aria-label="Contact and profiles">
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          {site.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-          <li><a href={withBase("/rss.xml")}>RSS</a></li>
-        </ul>
-      </div>
       <div class="wrap bar">
         <a class="brand" href={withBase("/")}>{site.title}</a>
         <nav aria-label="Main">
@@ -41,6 +40,13 @@ const updated = latest ? monthYear(latest.data.date) : String(new Date().getFull
             ))}
           </ul>
         </nav>
+        <ul class="icons" aria-label="Contact and profiles">
+          {contact.map((c) => (
+            <li><a href={c.href} title={c.label} aria-label={c.label}>
+              <svg viewBox={icons[c.icon].vb} width="17" height="17" aria-hidden="true" fill="currentColor">{icons[c.icon].d.map((d) => <path d={d} />)}</svg>
+            </a></li>
+          ))}
+        </ul>
       </div>
     </header>
     <main id="main">
@@ -67,11 +73,11 @@ const updated = latest ? monthYear(latest.data.date) : String(new Date().getFull
 </html>
 <style>
   .site-head { border-bottom: 1px solid var(--rule); background: var(--paper); position: relative; z-index: 2; }
-  .contact { background: var(--paper-deep); border-bottom: 1px solid var(--rule); }
-  .contact ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .15rem 1.4rem; list-style: none; margin: 0 auto; padding-top: .45rem; padding-bottom: .45rem; font-family: var(--sans); font-size: .84rem; }
-  .contact a { color: var(--slate); text-decoration: none; }
-  .contact a:hover { color: var(--water); text-decoration: underline; }
-  @media (max-width: 640px) { .contact ul { justify-content: flex-start; } }
+  .bar nav { margin-left: auto; }
+  .icons { display: flex; gap: .85rem; list-style: none; margin: 0; padding: 0 0 0 1.4rem; border-left: 1px solid var(--rule); align-self: center; }
+  .icons a { color: var(--slate); display: block; line-height: 0; padding: .15rem; }
+  .icons a:hover, .icons a:focus-visible { color: var(--water); }
+  @media (max-width: 640px) { .icons { order: 1; margin-left: auto; padding-left: 0; border-left: 0; gap: .7rem; } .bar nav { order: 2; margin-left: 0; width: 100%; } }
   .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.1rem; padding-bottom: 1rem; flex-wrap: wrap; }
   .brand { font-size: 1.3rem; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
   nav ul { display: flex; flex-wrap: wrap; gap: .2rem 1.35rem; list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: .92rem; }
