@@ -11,14 +11,12 @@ const groups = [
   { kind: "conference", name: "Conference papers" },
 ];
 const keys = Object.keys(lines) as LineKey[];
-const firstCount = pubs.filter((p) => p.first).length;
 ---
 <Base title="Publications" description="Journal articles, preprints and conference papers by Yao Sun.">
   <div class="wrap">
     <header class="page-head sheet">
       <div>
         <h1>Publications</h1>
-        <p class="lede">{pubs.length} papers, {firstCount} as first author.</p>
       </div>
       <aside class="margin meta">
         <p>Citations and the full record are on <a href={scholar.href}>Google Scholar</a>.</p>
