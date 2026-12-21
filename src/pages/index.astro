@@ -99,12 +99,14 @@ const countries = new Set(visited.map((p) => p.country)).size;
       <div class="band-text">
         <h2 id="world-title">Where the work has travelled</h2>
         <p>Based in Munich since 2013. Since my first conference talk in 2016, the work has been presented, discussed and argued over in {countries} countries on six continents.</p>
+      </div>
+      <div class="band-globe"><Globe /></div>
+      <div class="band-list">
         <ul class="places">
-          {visited.slice().reverse().map((p) => <li><span class="yr">{p.years}</span> {p.name}<span class="what">{p.what}</span></li>)}
+          {visited.slice().reverse().map((p) => <li><span class="yr">{p.years}</span><span class="nm">{p.name}</span><span class="what">{p.what}</span></li>)}
         </ul>
         <p class="more"><a href={withBase("/activities/")}>Sessions, talks and roles</a></p>
       </div>
-      <Globe />
     </div>
   </section>
 
@@ -166,15 +168,17 @@ const countries = new Set(visited.map((p) => p.country)).size;
   .ruled .meta { margin: 0; }
 
   .band { background: var(--paper-deep); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 6rem; padding: 4.5rem 0; }
-  .band-inner { display: grid; gap: 2.5rem; align-items: center; }
-  @media (min-width: 1000px) { .band-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; } }
+  .band-inner { display: grid; gap: 2rem; align-items: center; }
+  .band-globe { width: 100%; max-width: 26rem; justify-self: center; }
+  @media (min-width: 900px) { .band-inner { grid-template-columns: minmax(0, 1fr) 26rem; column-gap: 4rem; } .band-list { grid-column: 1 / -1; } }
   .band h2 { font-size: var(--step-3); font-weight: 400; color: var(--ink); margin-bottom: 1rem; }
   .band p { color: var(--slate); }
   .band .more a { font-family: var(--sans); font-size: .92rem; }
-  .places { list-style: none; margin: 1.5rem 0; padding: 0; font-family: var(--sans); font-size: .86rem; columns: 2; column-gap: 1.5rem; }
-  .places li { break-inside: avoid; margin-bottom: .55rem; color: var(--ink); line-height: 1.35; }
-  .places .yr { color: var(--slate); font-family: var(--serif); font-style: italic; font-size: .95rem; margin-right: .2rem; }
-  .places .what { display: block; color: var(--slate); font-size: .8rem; }
+  .places { list-style: none; margin: 0 0 1.2rem; padding: 0; font-family: var(--sans); font-size: .9rem; border-top: 1px solid var(--rule); }
+  .places li { display: grid; grid-template-columns: 6.5rem 11rem 1fr; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); color: var(--ink); line-height: 1.4; }
+  .places .yr { color: var(--slate); font-family: var(--serif); font-style: italic; font-size: .98rem; }
+  .places .what { color: var(--slate); }
+  @media (max-width: 640px) { .places li { grid-template-columns: 5.5rem 1fr; gap: .1rem .8rem; } .places .what { grid-column: 2; font-size: .84rem; } }
 
   .selected { margin-top: 5rem; }
   .pubs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
